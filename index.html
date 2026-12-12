@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>thestakeburnt</title>
+<meta name="claude:search" content="Version 1 of thestakeburnt, a school-only social network inspired by the early Facebook. It has a People You May Know panel with follow, message, nickname, report and block, profile pages with custom banners and profile pictures, a photo and video feed with likes and comments, an owner moderation panel with staff roles, an account switcher, TSB Reels, groups, view-all pages, voice calls, a Hot Topics list, a messages panel, and a small admin report queue. It opens on a login screen with sign in, a multi-step sign up (access code, age check, worldwide school check with an owner review queue), an admin sign in that needs a secret code, and notifications. Visitors can try a demo with fake people and posts, or sign up for a real account that starts empty.">
+<style>
+:root{--bg:#fff;--ink:#111;--pn:#dedede;--mu:#777;--bl:#1a3a8f;--bt:#1a1fc4;--hv:#cfcfcf;--cd:#eee;--no:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171b;--ink:#eee;--pn:#26282e;--mu:#9a9aa3;--bl:#7f9bff;--bt:#3b45ff;--hv:#33363e;--cd:#2e3037;--no:#ff6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16171b;--ink:#eee;--pn:#26282e;--mu:#9a9aa3;--bl:#7f9bff;--bt:#3b45ff;--hv:#33363e;--cd:#2e3037;--no:#ff6b6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 "Trebuchet MS",system-ui,sans-serif}
+#w{max-width:1100px;margin:0 auto;padding:12px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:clamp(26px,5vw,44px);font-weight:700;color:var(--bl);margin:0}
+.me{display:flex;align-items:center;gap:10px;text-align:right;font-size:12px}
+.me b{font-size:16px}.av{border-radius:50%;background:#2338c9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.me .av{width:52px;height:52px;background:none;border:2px solid var(--ink);color:var(--mu);font-size:13px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+h2{margin:10px 0 6px;font-size:22px;color:var(--bl)}
+.box{background:var(--pn);border:2px solid var(--ink);border-radius:4px;position:relative}
+#pp{height:430px;overflow:hidden;padding-bottom:36px}#pp.open{height:auto;max-height:70vh;overflow:auto}
+.vall{position:absolute;right:12px;bottom:6px;font-weight:700;font-size:17px;cursor:pointer;background:var(--pn);padding:0 4px}
+.card{padding:8px 10px;border-bottom:2px solid var(--ink);display:flex;gap:10px}
+.card .t{flex:1;min-width:0;font-size:13px}.card .av{width:38px;height:38px;font-size:14px}
+.nm{font-weight:700;font-size:14px}.sub{color:var(--mu)}
+.acts{margin-top:2px}.acts a{cursor:pointer;font-weight:600}.acts a:hover,.link:hover{text-decoration:underline}.acts a.d{color:var(--no)}
+.link{color:var(--mu);cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:14px;flex-wrap:wrap;margin:8px 4px;color:var(--mu)}
+.tabs span{cursor:pointer}.tabs .on{color:var(--ink);font-weight:700;font-size:17px}
+.sb{display:flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:8px;background:var(--bg)}
+.sb input{flex:1;border:0;padding:8px;font:inherit;background:none;color:var(--ink);min-width:0;outline:none}
+.sb i{font-style:normal;padding:8px 10px;background:var(--bl);color:#fff}
+#hot{min-height:210px;padding:6px 10px}#hot h3{margin:2px 0 6px;font-size:16px}
+.ht{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--hv);cursor:pointer}.ht small{color:var(--mu);white-space:nowrap}
+.msgh{display:flex;justify-content:space-between;align-items:baseline;padding:6px 12px}.msgh b{font-size:24px}
+.cv{padding:8px 10px;border-top:2px solid var(--ink);display:flex;gap:10px;cursor:pointer}.cv.on{background:var(--hv)}
+.cv .av{width:38px;height:38px;font-size:14px}.cv .t{flex:1;min-width:0;font-size:13px}
+#thr{max-height:150px;overflow:auto;padding:4px 12px;font-size:13px}
+.b{margin:3px 0;padding:5px 9px;border-radius:12px;max-width:80%;background:var(--cd);width:fit-content}.b.me2{margin-left:auto;background:var(--bt);color:#fff}
+.sm{display:flex;border-top:2px solid var(--ink)}.sm input{flex:1;border:0;padding:9px 10px;font:inherit;background:var(--bg);color:var(--ink);outline:none;min-width:0}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:4px;padding:6px 12px}
+button.p{background:var(--bt);color:#fff;border-color:var(--bt)}.sm button{border:0;border-left:2px solid var(--ink);border-radius:0}
+#post{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;font-weight:700;font-size:13px}
+#post button{width:62px;height:44px;font-size:30px;line-height:1;padding:0;background:var(--bt);color:#fff;border-color:var(--ink);display:block;margin:2px auto 0}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.md{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:16px;width:min(440px,100%);max-height:85vh;overflow:auto}
+.md h3{margin:0 0 8px}.md textarea{width:100%;height:90px;font:inherit;background:var(--cd);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ch button{padding:5px 10px;font-size:13px}.ch button.on{background:var(--bt);color:#fff;border-color:var(--bt)}
+.rep{border:1px solid var(--hv);border-radius:6px;padding:8px;margin:6px 0;font-size:13px}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+[hidden]{display:none!important}
+#lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.lb{width:min(380px,100%);background:var(--pn);border:2px solid var(--ink);border-radius:6px;padding:22px}
+.lb input{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:4px}
+.lb button{width:100%;margin-top:6px}
+.err{color:var(--no);font-size:13px;min-height:18px;margin-top:8px;text-align:center}
+.me{cursor:pointer}
+.pg{position:fixed;inset:0;background:var(--bg);z-index:4;overflow:auto}
+.pw{max-width:640px;margin:0 auto;padding-bottom:40px;position:relative}
+.bn{height:160px}
+.bk{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;background:#000a;color:#fff;border-color:#fff4}
+.ph{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-46px}
+.pa{width:92px;height:92px;border-radius:50%;border:4px solid var(--bg);background:#2338c9;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;flex:none}
+.pn b{font-size:22px}.pw p,.acts2,.ed{padding:0 16px}
+.ed{display:grid;gap:10px;margin-top:14px}.ed label{display:grid;gap:4px;font-size:13px}
+.ed input:not([type=color]),.ed textarea,.ed select{font:inherit;padding:8px;background:var(--cd);color:var(--ink);border:2px solid var(--ink);border-radius:4px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.swb{width:42px;height:28px;padding:0;border-radius:6px}.swb.sel{outline:3px solid var(--bt);outline-offset:2px}
+.row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fb2{border:2px solid var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer;display:inline-block!important;background:var(--bg)}
+.fc{background:var(--pn);border:2px solid var(--ink);border-radius:6px;margin:12px 0;padding:10px}
+#fv{max-width:620px;margin:8px auto}
+.fh{display:flex;gap:10px;align-items:center}.fh .av{width:38px;height:38px;font-size:14px}
+.pin{font-size:11px;background:var(--bl);color:#fff;padding:1px 6px;border-radius:8px;margin-left:6px}
+.pm{display:block;width:100%;max-height:420px;border-radius:6px;margin:8px 0;object-fit:cover;background:#000}
+.fa{font-size:13px;margin-top:6px}.fa a{cursor:pointer;font-weight:600}.fa a.d{color:var(--no)}
+.cmt{font-size:13px;padding:3px 0;border-top:1px solid var(--hv)}
+.cin{display:flex;gap:6px;margin-top:6px}.cin input{flex:1;padding:6px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:4px;min-width:0}
+.md.wide{width:min(720px,100%)}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stg div{background:var(--cd);border-radius:6px;padding:8px;text-align:center;font-size:12px}.stg b{display:block;font-size:20px}
+.ur{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--hv);padding:6px 0;font-size:13px;flex-wrap:wrap}
+.lb select{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:4px}
+.rvw{position:fixed;inset:0;background:#000;z-index:4;overflow-y:auto;scroll-snap-type:y mandatory;color:#fff}
+.rl{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rl video,.rl img{width:100%;height:100%;object-fit:contain;background:#000}
+.rl .rt{padding:30px 24px;font-size:26px;font-weight:700;text-align:center;white-space:pre-wrap;text-shadow:0 1px 6px #0006}
+.rl .ro{position:absolute;left:0;right:0;bottom:0;padding:60px 76px calc(24px + env(safe-area-inset-bottom,0px)) 16px;background:linear-gradient(transparent,#000b);font-size:14px}
+.rl .rs{position:absolute;right:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;align-items:center}
+.rs button{background:#0007;color:#fff;border:0;border-radius:50%;width:54px;height:54px;font-size:20px;padding:0;line-height:1.1}
+.rx{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:6;background:#000a;color:#fff;border-color:#fff4}
+.vap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.vap>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 14px 8px}
+.dots{display:flex;gap:6px;justify-content:center;padding:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--hv);cursor:pointer}.dots i.on{background:var(--bt)}
+.cl{position:fixed;inset:0;z-index:8;background:#10131c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.cl .cav{width:96px;height:96px;border-radius:50%;background:#2338c9;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}
+.lvl{width:200px;height:8px;background:#fff3;border-radius:4px;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:#4ade80}
+.cl button{background:#fff2;color:#fff;border:0;border-radius:30px;padding:12px 22px}.cl .end{background:#e11d48}.cl .acc{background:#16a34a}
+.gl{display:grid;gap:4px;font-size:13px;margin:8px 0}.gl input,.gl select,.gl textarea{font:inherit;padding:8px;background:var(--cd);color:var(--ink);border:2px solid var(--ink);border-radius:4px;width:100%}
+.note{font-size:11px;color:var(--mu);text-align:center;margin-top:14px}
+</style></head><body><div id="lg"><div class="lb"><a id="lback" hidden style="cursor:pointer;font-size:13px;text-decoration:underline">← Back to my accounts</a><h1 class="logo" style="text-align:center">[ thestakeburnt ]</h1><p class="sub" style="text-align:center;margin:4px 0 14px">school social, school only</p>
+<div class="tabs" id="lt" style="justify-content:center"><span class="on" data-m="student">Sign in</span><span data-m="up">Sign up</span><span data-m="admin">Admin</span></div>
+<div id="lgs"><input id="su" placeholder="username" autocomplete="off" autocapitalize="off"><input id="se" type="password" placeholder="password" autocomplete="off"><button class="p" id="sbtn">Sign in</button></div>
+<div id="lga" hidden><input id="au" placeholder="admin username" autocomplete="off" autocapitalize="off"><input id="ac" type="password" placeholder="admin code" autocomplete="off"><button class="p" id="abtn">Admin sign in</button></div>
+<div id="lgu" hidden></div><div id="le" class="err"></div><p class="note">New here? Tap Sign up (you’ll need an access code). Admins use the Admin tab.</p><p class="note" style="font-size:13px">Not sure if you want to make an account? <a id="demo" style="cursor:pointer;text-decoration:underline;font-weight:700">Test thestakeburnt out here!</a></p></div></div>
+<div id="w" hidden>
+<header><h1 class="logo">[ thestakeburnt ]</h1>
+<div class="me"><button id="bell" hidden style="font-size:16px;padding:2px 8px;position:relative">🔔<span id="nbd" class="pin" hidden style="position:absolute;top:-6px;right:-6px;background:var(--no);margin:0">0</span></button><button id="adm" hidden style="font-size:12px;padding:4px 8px">🛡 Admin</button><div><b>My Profile</b><br><span id="mh">@thestakeburnt</span><br><a id="so" style="cursor:pointer;text-decoration:underline">Sign out</a></div><div style="text-align:center"><div class="av">[ tsb ]</div><a id="swa" hidden style="cursor:pointer;font-size:11px;text-decoration:underline;display:block;margin-top:3px;white-space:nowrap">Switch accounts</a></div></div></header><div id="dbn" hidden style="background:var(--bt);color:#fff;padding:6px 10px;border-radius:6px;font-size:13px;margin-top:8px;text-align:center">🧪 Demo mode: the people and posts here are fake and nothing is saved. <a id="dsu" style="cursor:pointer;text-decoration:underline;color:#fff">Make a real account</a></div><nav id="nv" class="tabs" style="justify-content:center;font-size:17px;margin-top:10px"><span class="on" data-a="nav" data-i="home">🏠 Home</span><span data-a="nav" data-i="feed">📰 Feed</span><span data-a="nav" data-i="reels">🎬 Reels</span></nav>
+<main>
+<section><h2>People You May Know</h2>
+<div class="box" id="pp"></div><div class="tabs" id="tabs"></div></section>
+<section>
+<div class="sb"><input id="q" placeholder="Search people or topics" autocomplete="off"><i>🔍</i><i>🎤</i></div>
+<div class="box" id="hot"></div>
+<div class="box" style="margin-top:18px"><div class="msgh"><b>Messages</b><span class="link" id="mva">View All</span></div>
+<div id="cvs"></div><div id="thr"></div>
+<div class="sm"><input id="mi" placeholder="Send a Message!" autocomplete="off"><button id="ms">➤</button></div></div>
+</section></main><section id="fv" hidden><div id="fl"></div></section>
+<div class="note">thestakeburnt v1.0. Demo mode is all fake. Real accounts and posts are saved in this browser only for now.</div>
+</div>
+<div id="post" hidden><div style="display:flex;gap:22px;justify-content:center"><div>Make a Post<button id="mp">+</button></div><div>Make a Group<button id="mg">👥</button></div></div></div><div id="toast"></div><div id="rv" class="rvw" hidden></div><div id="va" class="pg" hidden></div><div id="pf" class="pg" hidden></div><div id="ov"></div><div id="call" class="cl" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let BAD=['idiot','loser','stupid','ugly'];
+const U=[
+{id:1,n:'Maya Torres',u:'mayat_',s:'Lincoln Ridge High',fol:1,ing:1,bio:'robotics + iced coffee'},
+{id:2,n:'Jordan Blake',u:'jblake22',s:'Lincoln Ridge High',fol:1,bio:'varsity soccer, 11th grade'},
+{id:3,n:'Priya Nair',u:'priyan',s:'Oakview Prep',bio:'chess club captain'},
+{id:4,n:'Devon Carter',u:'dcarter',s:'Oakview Prep',ing:1,bio:'drummer, yearbook photos'},
+{id:5,n:'Sam Okafor',u:'samokafor',s:'Lincoln Ridge High',fol:1,ing:1,bio:'math tutor, ask me anything'},
+{id:6,n:'Ella Zhang',u:'ellaz',s:'Westbrook Academy',bio:'art club, 10th grade'},
+{id:7,n:'Marcus Reed',u:'mreed_',s:'Westbrook Academy',fol:1,bio:'basketball and gaming'},
+{id:8,n:'Chloe Dubois',u:'chloed',s:'Lincoln Ridge High',bio:'new here, say hi'}];
+const G=[{n:'Chess Club',m:34,j:0},{n:'Robotics Team',m:21,j:1},{n:'Yearbook Staff',m:18,j:0},{n:'Basketball Fans',m:57,j:0}];
+let HOT=[{t:'Pep rally Friday',c:128},{t:'Is the cafeteria pizza back?',c:96},{t:'Midterm study group',c:74},{t:'Spirit week outfits',c:61},{t:'Lost: blue water bottle',c:22}];
+let tab='You May Know',sel=1,open=new Set(),nick={},nickOpen=null,REP=[];
+const now=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+let C=[{u:1,m:[{me:0,x:'hi.',t:'10:12 AM'}]},{u:5,m:[{me:0,x:'did u do the homework',t:'9:40 AM'}]}];
+const uid=i=>U.find(x=>x.id===i);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.k);toast.k=setTimeout(()=>e.style.opacity=0,1800)}
+const ini=u=>u.n.split(' ').map(x=>x[0]).join('');
+function list(){
+ const q=$('#q').value.toLowerCase();
+ let a=U.filter(u=>!u.b&&!u.ban);
+ if(tab==='Followers')a=a.filter(u=>u.fol);else if(tab==='Friends')a=a.filter(u=>u.fol&&u.ing);else if(tab==='Following')a=a.filter(u=>u.ing);else if(tab==='You May Know')a=a.filter(u=>!u.ing);
+ return a.filter(u=>!q||(u.n+u.u+u.s).toLowerCase().includes(q));
+}
+function people(){
+ const el=$('#pp');
+ if(tab==='Groups'){el.innerHTML=G.map((g,i)=>`<div class="card"><div class="av">👥</div><div class="t"><div class="nm">${esc(g.n)}</div><div class="sub">${g.m+g.j} members${g.priv==='private'?' · 🔒 private':''}</div>${g.desc?`<div class="sub" style="font-size:12px">${esc(g.desc)}</div>`:''}<div class="acts"><a data-a="grp" data-i="${i}">${g.j?'Leave':(g.priv==='private'?(g.rq?'Requested':'Request to join'):'Join')}</a> · <a data-a="gopen" data-i="${i}">Open</a>${g.own&&ME.name&&g.own.toLowerCase()===ME.name.toLowerCase()?` · <a data-a="gset" data-i="${i}">Settings</a>`:''}</div></div></div>`).join('')+'<span class="vall" data-a="va">View All</span>';return}
+ const a=list();
+ el.innerHTML=(a.length?a.map(u=>`<div class="card"><div class="av" data-a="pro" data-i="${u.id}" style="cursor:pointer">${ini(u)}</div><div class="t"><div style="display:flex;justify-content:space-between;gap:6px"><span class="nm">${esc(nick[u.id]||u.n)}${nick[u.id]?` <span class="sub">(${u.n})</span>`:''} <span class="sub">@${u.u} · ${u.s}</span></span><span class="link" data-a="vp" data-i="${u.id}">View Profile</span></div>
+ ${open.has(u.id)?`<div class="sub">“${u.bio}”</div>`:''}
+ <div class="acts"><a data-a="fol" data-i="${u.id}">${u.ing?'Unfollow':'Follow'}</a> · <a data-a="msg" data-i="${u.id}">Message</a> · <a data-a="call" data-i="${u.id}">Call</a> · <a data-a="nk" data-i="${u.id}">Add Nickname</a> · <a class="d" data-a="rep" data-i="${u.id}">Report</a> · <a class="d" data-a="blk" data-i="${u.id}">Block</a> · <a data-a="cp" data-i="${u.id}">Copy Username</a></div>
+ ${nickOpen===u.id?`<div style="margin-top:4px"><input id="ni" placeholder="nickname" style="padding:4px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--ink)"> <button data-a="nks" data-i="${u.id}" style="padding:3px 8px">save</button></div>`:''}</div></div>`).join(''):'<p class="sub" style="padding:14px">Nobody here yet.</p>')+`<span class="vall" data-a="va">${el.classList.contains('open')?'Show Less':'View All'}</span>`;
+}
+function tabsR(){$('#tabs').innerHTML=['Followers','Friends','You May Know','Following','Groups'].map(t=>`<span class="${t===tab?'on':''}" data-a="tab" data-i="${t}">${t}</span>`).join('')}
+function hot(){const q=$('#q').value.toLowerCase();$('#hot').innerHTML='<h3>Hot Topics Right Now</h3>'+HOT.filter(h=>!q||h.t.toLowerCase().includes(q)).map(h=>`<div class="ht" data-a="ht" data-i="${esc(h.t)}"><span>${esc(h.t)}</span><small>${h.c} talking</small></div>`).join('')}
+function msgs(){
+ $('#cvs').innerHTML=C.map(c=>{const u=uid(c.u),l=c.m[c.m.length-1];return`<div class="cv ${c.u===sel?'on':''}" data-a="sc" data-i="${c.u}"><div class="av">${ini(u)}</div><div class="t"><div><span class="nm">${u.n}</span> <span class="sub">@${u.u}</span></div><div>Last message: ${esc(l.x)} <span class="sub">${l.t}</span></div></div></div>`}).join('')||'<p class="sub" style="padding:8px 12px">No conversations yet.</p>';
+ const c=C.find(x=>x.u===sel);$('#thr').innerHTML=c?c.m.map(m=>`<div class="b ${m.me?'me2':''}">${esc(m.x)}</div>`).join(''):'';$('#thr').scrollTop=1e5;
+}
+function send(){
+ const i=$('#mi'),x=i.value.trim();if(!x)return;
+ if(!SET.dms&&!ME.owner){toast('Messaging is turned off by the owner');return}if(!sel||!C.find(c=>c.u===sel)){toast('Pick a conversation first');return}
+ if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}
+ const c=C.find(c=>c.u===sel);c.m.push({me:1,x,t:now()});i.value='';msgs();
+ const to=sel;setTimeout(()=>{const u=uid(to);if(u.b||u.ban)return;const r=['lol fr','wait really?','ngl same','bet','omg 😭','ok see u tmrw'];c.m.push({me:0,x:r[Math.random()*r.length|0],t:now()});msgs();notify('💬','@'+u.u+' sent you a message')},900);
+}
+function modal(h){$('#ov').innerHTML=`<div class="ov" data-a="x"><div class="md">${h}</div></div>`}
+const close=()=>$('#ov').innerHTML='';
+function admin(){
+ $('#adm').textContent='🛡 Admin'+(REP.filter(r=>r.s==='open').length?` (${REP.filter(r=>r.s==='open').length})`:'');
+}
+function adminM(){if(!ME.admin)return;if(ME.owner)return ownerM();feed();
+ modal(`<h3>🛡 Reports queue</h3><p class="sub" style="font-size:12px">Only trusted mods can see this.</p>${rvq().length?`<b style="font-size:13px">Schools waiting for approval (${rvq().length})</b>`+schoolsHtml():''}`+(REP.length?REP.map((r,i)=>`<div class="rep"><b>@${r.u}</b> reported for <b>${r.r}</b><br><span class="sub">${r.t} · ${r.s}</span>${r.s==='open'?`<div style="margin-top:6px"><button data-a="dis" data-i="${i}" style="padding:3px 8px">Dismiss</button> ${r.post?`<button data-a="rmp" data-i="${r.post}" style="padding:3px 8px">Remove post</button>`:''} <button class="p" data-a="ban" data-i="${i}" style="padding:3px 8px">Ban user</button></div>`:''}</div>`).join(''):'<p>No reports yet. Hit Report on someone to test it.</p>')+`<hr><b style="font-size:13px">Change admin code</b><div style="display:flex;gap:6px;margin:6px 0"><input id="nc" type="password" placeholder="new code (8+ characters)" style="flex:1;padding:6px;font:inherit;background:var(--cd);color:var(--ink);border:1px solid var(--ink)"><button class="p" data-a="cc">Save</button></div><button data-a="cl" style="margin-top:8px">Close</button>`);
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const a=el.dataset.a,i=el.dataset.i,n=+i;
+ if(a==='x'){if(e.target===el)close();return}
+ if(a==='cl'){close();return}
+ if(a==='tab'){tab=i;tabsR();people()}
+ else if(a==='va'){openVA(tab)}
+ else if(a==='vp'||a==='pro'){prof(n)}
+ else if(a==='fol'&&DEMO){const u=uid(n);u.ing=u.ing?0:1;toast(u.ing?'Following @'+u.u:'Unfollowed @'+u.u);people()}
+ else if(a==='msg'&&DEMO){if(!C.find(c=>c.u===n))C.push({u:n,m:[{me:1,x:'(say hi!)',t:now()}]});sel=n;msgs();$('#mi').focus();toast('Chat opened with @'+uid(n).u)}
+ else if(a==='nk'){nickOpen=n;people();const x=$('#ni');if(x)x.focus()}
+ else if(a==='nks'){const v=$('#ni').value.trim();if(v)nick[n]=v;else delete nick[n];nickOpen=null;people()}
+ else if(a==='cp'){const u=uid(n);try{navigator.clipboard.writeText('@'+u.u)}catch(_){}toast('Copied @'+u.u)}
+ else if(a==='blk'){const u=uid(n);u.b=1;C=C.filter(c=>c.u!==n);if(sel===n)sel=C[0]?C[0].u:0;toast('Blocked @'+u.u);people();msgs()}
+ else if(a==='rep'){const u=uid(n);window._r={u,r:''};modal(`<h3>Report @${u.u}</h3><p class="sub" style="font-size:13px">What’s going on?</p><div class="ch">${['Bullying','Fake account / impersonation','Spam','Inappropriate content','Other'].map(r=>`<button data-a="rr" data-i="${r}">${r}</button>`).join('')}</div><button class="p" data-a="rs">Send report</button> <button data-a="cl">Cancel</button>`)}
+ else if(a==='rr'){window._r.r=i;document.querySelectorAll('.ch button').forEach(b=>b.classList.toggle('on',b.dataset.i===i))}
+ else if(a==='rs'){if(!window._r.r){toast('Pick a reason first');return}REP.unshift({u:window._r.u.u,r:window._r.r,t:now(),s:'open',id:window._r.u.id,post:window._r.post});close();toast('Report sent to the mods');admin()}
+ else if(a==='dis'){REP[n].s='dismissed';admin();adminM()}
+ else if(a==='ban'){const r=REP[n];r.s='banned';const u=DEMO?uid(r.id):null;if(!u){banReal(r.u);if(!DEMO)realLoad(ME.name);admin();adminM();feed();return}u.ban=1;C=C.filter(c=>c.u!==u.id);if(sel===u.id)sel=C[0]?C[0].u:0;admin();adminM();people();msgs()}
+ else if(a==='ht'){const h=HOT.find(x=>x.t===i);h.c++;hot();toast('You joined the chat')}
+ else if(a==='grp'&&DEMO){const g=G[n];g.j=g.j?0:1;people()}
+ else if(a==='sc'){sel=n;msgs()}
+ else if(a==='vat'){VAT=i;VAP=0;vaDraw()}
+ else if(a==='vax'){$('#va').hidden=true}
+ else if(a==='vapg'){vaGo(n)}
+ else if(a==='vapv'){vaGo(VAP-1)}
+ else if(a==='vanx'){vaGo(VAP+1)}
+ else if(a==='vafol'){if(DEMO){const u=uid(n);u.ing=u.ing?0:1;toast(u.ing?'Following @'+u.u:'Unfollowed @'+u.u);people()}else realFollow(n)}
+ else if(a==='vamsg'){$('#va').hidden=true;const u=uid(n);if(!u)return;if(DEMO&&!C.find(c=>c.u===n))C.push({u:n,m:[{me:1,x:'(say hi!)',t:now()}]});sel=n;msgs();$('#mi').focus();toast('Chat opened with @'+u.u)}
+ else if(a==='vac'){$('#va').hidden=true;sel=n;msgs();$('#mi').focus()}
+ else if(a==='rx'){showV('home')}
+ else if(a==='rlk'){const p=toggleLike(n);if(p)el.innerHTML=(p.liked?'\u2665':'\u2661')+'<small style="display:block;font-size:10px">'+p.likes+'</small>'}
+ else if(a==='rcm'){reelCm(n)}
+ else if(a==='rcs'){const x=$('#rci').value.trim();if(x&&addComment(n,x))reelCm(n)}
+ else if(a==='rmu'){RMUTE=!RMUTE;document.querySelectorAll('#rv video').forEach(v=>{v.muted=RMUTE});document.querySelectorAll('#rv [data-a=rmu]').forEach(b=>{b.textContent=RMUTE?'\ud83d\udd07':'\ud83d\udd0a'})}
+ else if(a==='call'){startCall(n)}
+ else if(a==='cmu'){if(CALL){CALL.muted=!CALL.muted;if(CALL.stream)CALL.stream.getAudioTracks().forEach(t=>{t.enabled=!CALL.muted});callUI()}}
+ else if(a==='chm'){if(CALL&&CALL.src&&CALL.ac){CALL.hear=!CALL.hear;try{CALL.hear?CALL.src.connect(CALL.ac.destination):CALL.src.disconnect(CALL.ac.destination)}catch(_){}callUI()}}
+ else if(a==='cen'){endCall('Call ended','end')}
+ else if(a==='cdc'){endCall('','decline')}
+ else if(a==='cacc'){acceptCall()}
+ else if(a==='gmk'){makeGroup()}
+ else if(a==='gopen'){groupOpen(n)}
+ else if(a==='grpm'){groupAct(n);groupOpen(n)}
+ else if(a==='gset'){groupSet(n)}
+ else if(a==='gsv'){groupSave(n)}
+ else if(a==='gap'){gReq(i,1)}
+ else if(a==='gdn'){gReq(i,0)}
+ else if(a==='gdl'){groupDel(n)}
+ else if(a==='grp'&&!DEMO){groupAct(n)}
+ else if(a==='lk'&&!DEMO){const p=POSTS.find(x=>x.id===n),me=ME.name.toLowerCase();p.lk=p.lk||[];const k=p.lk.indexOf(me);if(k>=0)p.lk.splice(k,1);else{p.lk.push(me);if(p.au&&p.au.toLowerCase()!==me)pushNote(p.au,'\u2665','@'+ME.name+' liked your post')}p.likes=p.lk.length;p.liked=k>=0?0:1;feed()}
+ else if(a==='cs'&&!DEMO){const p=POSTS.find(x=>x.id===n),x=$('#ci'+n).value.trim();if(!x)return;if(ME.pend){toast(PEND);return}if(!SET.post&&!ME.owner){toast('Posting is paused right now');return}if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}p.cm.push({u:0,a:ME.name,x});if(p.au&&p.au.toLowerCase()!==ME.name.toLowerCase())pushNote(p.au,'\ud83d\udcac','@'+ME.name+' commented: '+x.slice(0,40));feed()}
+ else if(a==='fol'&&!DEMO){realFollow(n)}
+ else if(a==='pfol'&&!DEMO){realFollow(n);drawP()}
+ else if(a==='msg'&&!DEMO){const u=uid(n);if(!u)return;sel=n;msgs();$('#mi').focus();toast('Type a message to @'+u.u+' below')}
+ else if(a==='pmsg'&&!DEMO){$('#pf').hidden=true;sel=n;msgs();$('#mi').focus()}
+ else if(a==='swt'){swapTo(i)}
+ else if(a==='swo'){LINK=LINK.filter(l=>l.u.toLowerCase()!==i.toLowerCase());if(i.toLowerCase()===ME.name.toLowerCase()){if(LINK.length)swapTo(LINK[0].u);else $('#so').click()}else switchM()}
+ else if(a==='swn'){openLogin('up')}
+ else if(a==='swe'){openLogin('student')}
+ else if(a==='rla'){setRole(i,'admin')}
+ else if(a==='rlx'){setRole(i,'')}
+ else if(a==='rlo'){CONF=i;ownerM()}
+ else if(a==='rlo2'){CONF='';setRole(i,'owner')}
+ else if(a==='acb'){const a2=ls('tsb_acc',[]),ac=a2.find(x=>x.u===i);if(!ac||ac.u.toLowerCase()===ME.name.toLowerCase())return;ac.st=ac.st==='rej'?'ok':'rej';lsw('tsb_acc',a2);POSTS.forEach(p=>{if(!p.u&&p.au===ac.u)p.rm=ac.st==='rej'?1:0});if(ac.st==='rej')LINK=LINK.filter(l=>l.u.toLowerCase()!==ac.u.toLowerCase());feed();ownerM();toast(ac.st==='rej'?'Banned @'+ac.u:'Unbanned @'+ac.u)}
+ else if(a==='sok'){const q=rvq(),r=q[n];if(r){const a2=ls('tsb_acc',[]),ac=a2.find(x=>x.u===r.u);if(ac&&ac.st==='pend')ac.st='ok';lsw('tsb_acc',a2);if(r.kind==='profile'){const pk='tsb_p_'+r.u,pr=ls(pk,null);if(pr){pr.school=r.school;lsw(pk,pr)}}const l=okList();l.push(r.school);lsw('tsb_ok',l);q.splice(n,1);lsw('tsb_rv',q)}(ME.owner?ownerM():adminM());toast('School approved')}
+ else if(a==='sno'){const q=rvq(),r=q[n];if(r){const a2=ls('tsb_acc',[]),ac=a2.find(x=>x.u===r.u);if(ac&&r.kind!=='profile')ac.st='rej';lsw('tsb_acc',a2);q.splice(n,1);lsw('tsb_rv',q)}(ME.owner?ownerM():adminM());toast('School request rejected')}
+ else if(a==='osc'){const v=$('#nsc').value.trim().toUpperCase();if(v.length<6){toast('Use at least 6 characters');return}sha(v).then(h=>{lsw('tsb_sc',h);toast('Sign-up code updated (this browser only)')})}
+ else if(a==='oas'){const v=$('#nas').value.trim();if(v.length<4)return;const l=okList();l.push(v);lsw('tsb_ok',l);ownerM();toast('School approved')}
+ else if(a==='nav'){showV(i)}
+ else if(a==='pst'){newPost()}
+ else if(a==='cpx'){COMP.media=null;cpv()}
+ else if(a==='lk'){const p=POSTS.find(x=>x.id===n);p.liked=p.liked?0:1;p.likes+=p.liked?1:-1;feed()}
+ else if(a==='cm'){openC.has(n)?openC.delete(n):openC.add(n);feed()}
+ else if(a==='cs'&&ME.pend){toast(PEND)}
+ else if(a==='cs'){const p=POSTS.find(x=>x.id===n),x=$('#ci'+n).value.trim();if(!x)return;if(!SET.post&&!ME.owner){toast('Posting is paused right now');return}if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}p.cm.push({u:0,a:ME.name,x});feed()}
+ else if(a==='pdel'){POSTS=POSTS.filter(x=>x.id!==n);feed();toast('Post deleted')}
+ else if(a==='prp'){const p=POSTS.find(x=>x.id===n);window._r={u:p.u?uid(p.u):{u:p.au||'unknown',id:0},r:'',post:n};modal(repHtml(window._r.u.u))}
+ else if(a==='rmp'){const p=POSTS.find(x=>x.id===n);if(p)p.rm=1;feed();adminM();toast('Post removed')}
+ else if(a==='orm'){const p=POSTS.find(x=>x.id===n);p.rm=p.rm?0:1;feed();toast(p.rm?'Post removed':'Post restored');if($('#ov').innerHTML)ownerM()}
+ else if(a==='opin'){const p=POSTS.find(x=>x.id===n);p.pin=p.pin?0:1;feed();ownerM()}
+ else if(a==='oban'){const u=uid(n);u.ban=u.ban?0:1;if(u.ban){C=C.filter(c=>c.u!==n);if(sel===n)sel=C[0]?C[0].u:0}people();msgs();feed();toast((u.ban?'Banned @':'Unbanned @')+u.u);if($('#ov').innerHTML)ownerM()}
+ else if(a==='over'){const u=uid(n);u.vf=u.vf?0:1;feed();ownerM()}
+ else if(a==='ot'){OT=i;ownerM()}
+ else if(a==='owarn'){REP[n].s='warned';admin();ownerM();toast('Warning sent')}
+ else if(a==='oset'){SET[i]=SET[i]?0:1;ownerM();toast('Setting updated')}
+ else if(a==='obw'){BAD=$('#bw').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);toast('Word filter updated')}
+ else if(a==='oann'){const x=$('#an').value.trim();if(!x)return;POSTS.push({id:++PID,u:0,au:ME.name,x,media:null,likes:0,liked:0,cm:[],t:now(),pin:1});feed();ownerM();toast('Announcement pinned to the feed')}
+ else if(a==='pcl'){$('#pf').hidden=true}
+ else if(a==='ped'){SNAP=JSON.stringify(PROF);pedit=1;drawP()}
+ else if(a==='pcn'){PROF=JSON.parse(SNAP);pedit=0;drawP();hdr()}
+ else if(a==='psv'){const msg=applySchool();pedit=0;saveP();drawP();hdr();toast(msg||'Profile saved')}
+ else if(a==='bg'){PROF.bn={t:'g',v:n};drawP()}
+ else if(a==='prm'){PROF.pfp=null;drawP();hdr()}
+ else if(a==='pfol'){const u=uid(n);u.ing=u.ing?0:1;toast(u.ing?'Following @'+u.u:'Unfollowed @'+u.u);people();drawP()}
+ else if(a==='pmsg'){$('#pf').hidden=true;if(!C.find(c=>c.u===n))C.push({u:n,m:[{me:1,x:'(say hi!)',t:now()}]});sel=n;msgs();$('#mi').focus()}
+ else if(a==='cc'){setCode()}
+ else if(a==='pst'){const x=$('#pt').value.trim();if(!x)return;if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}HOT.unshift({t:x,c:1});close();hot();toast('Posted!')}
+});
+$('#q').oninput=()=>{people();hot()};
+$('#ms').onclick=send;$('#mi').onkeydown=e=>{if(e.key==='Enter')send()};
+$('#mva').onclick=()=>toast('You have '+C.length+' conversation'+(C.length===1?'':'s'));
+$('#adm').onclick=adminM;
+$('#mp').onclick=()=>modal(`<h3>Make a Post</h3><textarea id="pt" maxlength="140" placeholder="What’s happening at school?"></textarea><p class="sub" style="font-size:12px">Posts show up in Hot Topics. The auto-filter blocks a few mean words.</p><button class="p" data-a="pst">Post</button> <button data-a="cl">Cancel</button>`);
+const DEF_HASH='e1816c44e5f13b424384547f2a42a1da29faff921d7ada6830a7751bab409885';
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tsb:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function adminHash(){try{return localStorage.getItem('tsb_ah')||DEF_HASH}catch(_){return DEF_HASH}}
+let ME={name:'',admin:0},fails=0,lockUntil=0;
+const err=t=>$('#le').textContent=t;
+function lmode(m){$('#lgs').hidden=m!=='student';$('#lga').hidden=m!=='admin';document.querySelectorAll('#lt span').forEach(s=>s.classList.toggle('on',s.dataset.m===m));err('')}
+function enter(name,isA,sch){ME={name,admin:isA,owner:isA&&['thestakeburnt','furio'].includes(name.toLowerCase())};$('#lg').hidden=true;$('#w').hidden=false;$('#post').hidden=false;$('#mh').textContent='@'+name;loadP();hdr();$('#bell').hidden=false;if(sch&&!ls('tsb_p_'+name,null))PROF.school=sch;setTimeout(()=>notify('👋','Welcome to thestakeburnt!'),600);setTimeout(()=>{const u=DEMO?U.find(x=>!x.fol&&!x.ban&&!x.b):null;if(u){u.fol=1;people();notify('➕',`@${u.u} started following you`)}},9000);$('#adm').hidden=!isA;admin();toast(isA?'Signed in as admin':'Welcome, @'+name)}
+$('#lt').onclick=e=>{const m=e.target.dataset.m;if(m)lmode(m)};
+$('#sbtn').onclick=()=>{const u=$('#su').value.trim().replace(/^@/,''),em=$('#se').value.trim();if(!/^[a-z0-9_.]{3,20}$/i.test(u))return err('Username: 3-20 letters, numbers, _ or .');if(u.toLowerCase()==='thestakeburnt')return err('That username is reserved');if(!/^\S+@\S+\.\S+$/.test(em))return err('Enter your school email');enter(u,0)};
+$('#abtn').onclick=async()=>{
+ const u=$('#au').value.trim().replace(/^@/,'')||'admin',c=$('#ac').value;
+ if(Date.now()<lockUntil)return err('Too many tries. Wait '+Math.ceil((lockUntil-Date.now())/1000)+'s');
+ if(!(window.crypto&&crypto.subtle))return err('Admin login needs a secure (https) page');
+ if(await sha(c)===adminHash()){fails=0;$('#ac').value='';enter(u,1)}
+ else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;err('Locked for 30 seconds')}else err('Wrong code ('+(5-fails)+' tries left)')}
+};
+[['su','sbtn'],['se','sbtn'],['au','abtn'],['ac','abtn']].forEach(([i,b])=>$('#'+i).onkeydown=e=>{if(e.key==='Enter')$('#'+b).click()});
+const GR=['linear-gradient(135deg,#4f46e5,#06b6d4)','linear-gradient(135deg,#f43f5e,#f59e0b)','linear-gradient(135deg,#10b981,#3b82f6)','linear-gradient(135deg,#8b5cf6,#ec4899)','linear-gradient(135deg,#111827,#6b7280)','linear-gradient(135deg,#f59e0b,#84cc16)','linear-gradient(135deg,#0ea5e9,#1e3a8a)','linear-gradient(135deg,#fb7185,#7c3aed)'];
+const SCH=['Lincoln Ridge High','Oakview Prep','Westbrook Academy'];
+let PROF=null,pview=0,pedit=0,SNAP='';
+const ini2=n=>n.split(' ').map(x=>x[0]||'').join('').slice(0,2).toUpperCase()||'?';
+const bannerCss=b=>b.t==='i'?`url(${b.v}) center/cover`:b.t==='c'?b.v:GR[b.v];
+function defP(){return{dn:'',bio:'Just joined thestakeburnt.',school:SCH[0],pfp:null,bn:{t:'g',v:0}}}
+function loadP(){PROF=defP();try{const s=localStorage.getItem('tsb_p_'+ME.name);if(s)PROF=Object.assign(defP(),JSON.parse(s))}catch(_){}}
+function saveP(){try{localStorage.setItem('tsb_p_'+ME.name,JSON.stringify(PROF))}catch(_){toast('Saved for now, but this browser won’t keep it')}}
+function hdr(){const el=document.querySelector('.me .av');if(PROF&&PROF.pfp){el.style.background=`url(${PROF.pfp}) center/cover`;el.textContent=''}else{el.style.background='none';el.textContent='[ tsb ]'}}
+function img(file,w,h,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),s=Math.max(w/im.width,h/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(file)}
+function prof(n){pview=n;pedit=0;drawP();$('#pf').hidden=false;$('#pf').scrollTop=0}
+function editor(){return`<div class="ed"><label>Display name<input id="en" maxlength="30" value="${esc(PROF.dn||ME.name)}"></label><label>Bio<textarea id="eb" maxlength="160">${esc(PROF.bio)}</textarea></label><label>School <span class="sub">(type it; new schools need admin approval)</span><input id="es" maxlength="80" value="${esc(PROF.school||'')}" placeholder="your school’s full name"></label><div><b>Banner</b></div><div class="sw">${GR.map((g,i)=>`<button class="swb ${PROF.bn.t==='g'&&PROF.bn.v===i?'sel':''}" style="background:${g}" data-a="bg" data-i="${i}" aria-label="banner ${i+1}"></button>`).join('')}</div><div class="row2"><label style="display:flex">Color&nbsp;<input type="color" id="bc" value="${PROF.bn.t==='c'?PROF.bn.v:'#2338c9'}"></label><label class="fb2">Upload banner<input type="file" id="bf" accept="image/*" hidden></label></div><div class="row2"><label class="fb2">Upload profile pic<input type="file" id="pfi" accept="image/*" hidden></label><button data-a="prm">Remove pic</button></div><div><button class="p" data-a="psv">Save</button> <button data-a="pcn">Cancel</button></div></div>`}
+function drawP(){
+ const me=!pview,u=me?null:uid(pview);
+ const name=me?(PROF.dn||ME.name):u.n,handle=me?ME.name:u.u,school=me?PROF.school:u.s,bio=me?PROF.bio:u.bio;
+ const bn=me?bannerCss(PROF.bn):(u.bn?bannerCss(u.bn):GR[u.id%GR.length]),pf=me?PROF.pfp:(u.pfp||null);
+ const f=me?U.filter(x=>x.fol&&!x.ban&&!x.b).length:(u.fc!=null?u.fc:(u.id*37%180)+25),g=me?U.filter(x=>x.ing).length:(u.gc!=null?u.gc:(u.id*53%120)+15);
+ const btns=me?(pedit?'':'<button class="p" data-a="ped">Edit profile</button>'):`<button class="p" data-a="pfol" data-i="${u.id}">${u.ing?'Unfollow':'Follow'}</button> <button data-a="pmsg" data-i="${u.id}">Message</button> <button data-a="call" data-i="${u.id}">📞 Call</button> <button data-a="rep" data-i="${u.id}">Report</button>`;
+ $('#pf').innerHTML=`<div class="pw"><div class="bn" style="background:${bn}"></div><button class="bk" data-a="pcl">← Back</button><div class="ph"><div class="pa" style="${pf?'background:url('+pf+') center/cover':''}">${pf?'':(me?ini2(name):ini(u))}</div><div class="pn"><b>${esc(name)}</b><div class="sub">@${esc(handle)} · ${esc(school)}</div></div></div><p>${esc(bio)}</p><div class="sub" style="padding:0 16px">${f} followers · ${g} following</div><div class="acts2" style="margin-top:12px">${btns}</div>${me&&pedit?editor():''}${profPosts(me?0:u.id)}</div>`;
+ if(me&&pedit){
+  $('#en').oninput=e=>{PROF.dn=e.target.value};$('#eb').oninput=e=>{PROF.bio=e.target.value};
+  $('#bc').oninput=e=>{PROF.bn={t:'c',v:e.target.value};$('.bn').style.background=e.target.value};
+  $('#bf').onchange=e=>{const f=e.target.files[0];if(f)img(f,900,300,d=>{PROF.bn={t:'i',v:d};drawP()})};
+  $('#pfi').onchange=e=>{const f=e.target.files[0];if(f)img(f,256,256,d=>{PROF.pfp=d;drawP();hdr()})};
+ }
+}
+$('.me').onclick=e=>{if(e.target.closest('#so')||e.target.closest('#adm')||e.target.closest('#bell')||e.target.closest('#swa'))return;prof(0)};
+let POSTS=[{id:1,u:2,x:'Pep rally Friday!! wear red 🔴',media:null,likes:24,liked:0,cm:[{u:1,x:'lets goooo'}],t:'8:05 AM'},{id:2,u:3,x:'Chess club meets Thursday after school, all levels welcome',media:null,likes:11,liked:0,cm:[],t:'8:32 AM'},{id:3,u:7,x:'Who’s going to the game tonight?',media:null,likes:37,liked:0,cm:[],t:'9:10 AM'},{id:4,u:6,x:'Finished my art project 🎨',media:{t:'grad',src:'linear-gradient(135deg,#f43f5e,#8b5cf6)'},likes:19,liked:0,cm:[],t:'9:45 AM'}];
+let PID=4,OT='over',COMP=null;const openC=new Set(),SET={up:1,dms:1,post:1};
+function showV(v){$('#fv').hidden=v!=='feed';document.querySelector('main').hidden=v==='feed';document.querySelectorAll('#nv span').forEach(s=>s.classList.toggle('on',s.dataset.i===v));if(v==='feed')feed()}
+function card(p){
+ const mine=!p.u&&(!p.au||p.au===ME.name),me=!p.u,u=me?null:uid(p.u),name=me?(mine?(PROF.dn||ME.name):p.au):u.n,handle=me?(p.au||ME.name):u.u;
+ const av=mine&&PROF.pfp?`<div class="av" data-a="pro" data-i="0" style="background:url(${PROF.pfp}) center/cover;cursor:pointer"></div>`:`<div class="av" data-a="pro" data-i="${p.u||realId(p.au)}" style="cursor:pointer">${me?ini2(name):ini(u)}</div>`;
+ const badge=(mine&&ME.owner)?' 👑':(u&&u.vf)?' ✅':'';
+ const m=p.media,md=!m?'':m.t==='vid'?`<video class="pm" src="${m.src}" controls preload="metadata"></video>`:m.t==='img'?`<img class="pm" src="${m.src}" alt="photo">`:`<div class="pm" style="height:180px;background:${m.src}"></div>`;
+ const cs=openC.has(p.id)?p.cm.map(c=>`<div class="cmt"><b>@${esc(c.u?uid(c.u).u:(c.a||ME.name))}</b> ${esc(c.x)}</div>`).join('')+`<div class="cin"><input id="ci${p.id}" placeholder="Write a comment…" autocomplete="off"><button data-a="cs" data-i="${p.id}">Send</button></div>`:'';
+ return `<div class="fc"><div class="fh">${av}<div><span class="nm">${esc(name)}${badge}</span>${p.pin?'<span class="pin">pinned</span>':''}<div class="sub" style="font-size:12px">@${esc(handle)} · ${p.t}</div></div></div>${p.x?`<div style="margin-top:6px;white-space:pre-wrap">${esc(p.x)}</div>`:''}${md}<div class="fa"><a data-a="lk" data-i="${p.id}">${p.liked?'♥':'♡'} ${p.likes}</a> · <a data-a="cm" data-i="${p.id}">💬 ${p.cm.length}</a>${mine?` · <a class="d" data-a="pdel" data-i="${p.id}">Delete</a>`:` · <a data-a="prp" data-i="${p.id}">Report</a>`}${ME.owner?` · <a class="d" data-a="orm" data-i="${p.id}">Remove</a>${me?'':` · <a class="d" data-a="oban" data-i="${p.u}">Ban author</a>`}`:''}</div>${cs}</div>`;
+}
+function feed(){
+ const v=POSTS.filter(p=>!p.rm&&!(p.u&&uid(p.u).ban)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.id-a.id);
+ $('#fl').innerHTML=v.length?v.map(card).join(''):'<p class="sub" style="padding:14px">No posts yet. Be the first!</p>';
+}
+function repHtml(h){return`<h3>Report @${h}</h3><p class="sub" style="font-size:13px">What’s going on?</p><div class="ch">${['Bullying','Fake account / impersonation','Spam','Inappropriate content','Other'].map(r=>`<button data-a="rr" data-i="${r}">${r}</button>`).join('')}</div><button class="p" data-a="rs">Send report</button> <button data-a="cl">Cancel</button>`}
+function imgFit(file,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(file)}
+function cpv(){const m=COMP.media;$('#cpv').innerHTML=m?(m.t==='vid'?`<video class="pm" src="${m.src}" controls></video>`:`<img class="pm" src="${m.src}" alt="preview">`)+'<a data-a="cpx" style="cursor:pointer">remove</a>':''}
+function openComposer(){
+ if(!SET.post&&!ME.owner){toast('Posting is paused right now');return}
+ COMP={media:null};
+ modal(`<h3>Make a Post</h3><textarea id="pt" maxlength="280" placeholder="What’s happening at school?"></textarea>${SET.up?'<label class="fb2" style="margin:8px 0">📷 Add photo or video<input type="file" id="pfile" accept="image/*,video/*" hidden></label>':'<p class="sub" style="font-size:12px">Photo and video uploads are turned off right now.</p>'}<div id="cpv"></div><p class="sub" style="font-size:12px">Videos up to 10 MB. The auto-filter blocks mean words.</p><button class="p" data-a="pst">Post</button> <button data-a="cl">Cancel</button>`);
+ const f=$('#pfile');if(f)f.onchange=e=>{const file=e.target.files[0];if(!file)return;
+  if(file.type.startsWith('video/')){if(file.size>10e6){toast('Video is over 10 MB');return}const r=new FileReader();r.onload=()=>{COMP.media={t:'vid',src:r.result};cpv()};r.readAsDataURL(file)}
+  else if(file.type.startsWith('image/'))imgFit(file,900,d=>{COMP.media={t:'img',src:d};cpv()});
+  else toast('Photos and videos only')};
+}
+function newPost(){
+ const x=$('#pt').value.trim();
+ if(!x&&!COMP.media){toast('Write something or add a photo or video');return}
+ if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}
+ POSTS.push({id:++PID,u:0,au:ME.name,x,media:COMP.media,likes:0,liked:0,cm:[],t:now()});
+ const pid=PID;COMP=null;close();showV('feed');toast('Posted!');engage(pid);
+}
+function ownerM(){
+ feed();
+ const open=REP.filter(r=>r.s==='open').length,live=POSTS.filter(p=>!p.rm);
+ const tabs=[['over','Overview'],['rep','Reports'+(open?` (${open})`:'')],['stf','Staff'],['usr','Users'],['sch','Schools'+(rvq().length?' ('+rvq().length+')':'')],['pst','Posts'],['set','Settings']];
+ let b='';
+ if(OT==='over')b=`<div class="stg"><div><b>${U.filter(u=>!u.ban).length}/${U.length}</b>active users</div><div><b>${U.filter(u=>u.ban).length}</b>banned</div><div><b>${live.length}</b>live posts</div><div><b>${live.filter(p=>p.media&&p.media.t==='vid').length}</b>videos</div><div><b>${live.filter(p=>p.media&&p.media.t==='img').length}</b>photos</div><div><b>${open}</b>open reports</div></div><b style="font-size:13px">Pinned announcement</b><textarea id="an" placeholder="Message for everyone…"></textarea><button class="p" data-a="oann" style="margin-top:6px">Pin announcement</button>`;
+ else if(OT==='rep')b=REP.length?REP.map((r,i)=>{const p=r.post&&POSTS.find(x=>x.id===r.post);return`<div class="rep"><b>@${esc(r.u)}</b> · ${esc(r.r)}${p?`<br><span class="sub">post: ${esc((p.x||'(media only)').slice(0,70))}</span>`:''}<br><span class="sub">${r.t} · ${r.s}</span>${r.s==='open'?`<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button data-a="dis" data-i="${i}" style="padding:3px 8px">Dismiss</button><button data-a="owarn" data-i="${i}" style="padding:3px 8px">Warn</button>${p?`<button data-a="rmp" data-i="${p.id}" style="padding:3px 8px">Remove post</button>`:''}<button class="p" data-a="ban" data-i="${i}" style="padding:3px 8px">Ban user</button></div>`:''}</div>`}).join(''):'<p>No reports yet.</p>';
+ else if(OT==='stf')b=staffHtml();
+ else if(OT==='sch')b=schoolsHtml();
+ else if(OT==='usr')b=U.map(u=>`<div class="ur"><span><b>${u.n}</b>${u.vf?' ✅':''} <span class="sub">@${u.u} · ${u.s}${u.ban?' · BANNED':''}</span></span><span><button data-a="over" data-i="${u.id}" style="padding:3px 8px">${u.vf?'Unverify':'Verify'}</button> <button class="${u.ban?'':'p'}" data-a="oban" data-i="${u.id}" style="padding:3px 8px">${u.ban?'Unban':'Ban'}</button></span></div>`).join('');
+ else if(OT==='pst')b=[...POSTS].sort((a,c)=>c.id-a.id).map(p=>`<div class="ur"><span>${p.media?(p.media.t==='vid'?'🎬 ':'📷 '):''}<b>@${esc(p.u?uid(p.u).u:(p.au||ME.name))}</b> <span class="sub">${esc((p.x||'(media only)').slice(0,50))}${p.rm?' · REMOVED':''}${p.pin?' · pinned':''}</span></span><span><button data-a="opin" data-i="${p.id}" style="padding:3px 8px">${p.pin?'Unpin':'Pin'}</button> <button class="${p.rm?'':'p'}" data-a="orm" data-i="${p.id}" style="padding:3px 8px">${p.rm?'Restore':'Remove'}</button></span></div>`).join('')||'<p>No posts.</p>';
+ else{const tg=(k,l)=>`<div class="ur"><span>${l}</span><button class="${SET[k]?'p':''}" data-a="oset" data-i="${k}" style="padding:3px 10px">${SET[k]?'ON':'OFF'}</button></div>`;b=tg('up','Photo and video uploads')+tg('dms','Direct messages')+tg('post','Posting and comments (off = lockdown)')+`<b style="font-size:13px;display:block;margin-top:10px">Blocked words (comma separated)</b><textarea id="bw">${esc(BAD.join(', '))}</textarea><button class="p" data-a="obw" style="margin-top:6px">Save word list</button><b style="font-size:13px;display:block;margin-top:12px">Sign-up access code</b><div class="cin"><input id="nsc" placeholder="new sign-up code"><button class="p" data-a="osc">Save</button></div><b style="font-size:13px;display:block;margin-top:12px">Approved schools (${okList().length} added)</b><div class="cin"><input id="nas" placeholder="school name to approve"><button class="p" data-a="oas">Add</button></div>${okList().map(s=>`<div class="sub" style="font-size:12px">${esc(s)}</div>`).join('')}`}
+ modal(`<h3>👑 Owner panel</h3><div class="tabs" style="margin:0 0 8px">${tabs.map(([k,l])=>`<span class="${k===OT?'on':''}" data-a="ot" data-i="${k}">${l}</span>`).join('')}</div>${b}<button data-a="cl" style="margin-top:10px">Close</button>`);
+ document.querySelector('#ov .md').classList.add('wide');
+}
+const _a0=admin;admin=()=>{_a0();if(ME.owner)$('#adm').textContent=$('#adm').textContent.replace(/^\S+ Admin/,'👑 Owner')};
+$('#mp').onclick=openComposer;
+const CODE_HASH='59a7b352c876885be044c7f109f785738edd4375d7699fa94338e0e425bbb3dc';
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}};
+const lsw=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){toast('Could not save in this browser')}};
+const okList=()=>ls('tsb_ok',[]),codeHash=()=>ls('tsb_sc',null)||CODE_HASH;
+const SCHOOLS=['Stuyvesant High School','Bronx High School of Science','Brooklyn Technical High School','Thomas Jefferson High School for Science and Technology','Phillips Exeter Academy','Phillips Academy Andover','Choate Rosemary Hall','Deerfield Academy','The Lawrenceville School','Hotchkiss School','Groton School','Lakeside School','Harvard-Westlake School','Punahou School','Interlochen Arts Academy','Boston Latin School','Lowell High School','Walter Payton College Preparatory High School','Northside College Preparatory High School','Hunter College High School','Horace Mann School','Stanton College Preparatory School','Miami Senior High School','Coral Gables Senior High School','Miami Palmetto Senior High School','Miami Killian Senior High School','Miami Beach Senior High School','Miami Southridge Senior High School','Miami Central Senior High School','Miami Northwestern Senior High School','Miami Carol City Senior High School','Miami Jackson Senior High School','Miami Edison Senior High School','Miami Coral Park Senior High School','Miami Springs Senior High School','Homestead Senior High School','South Miami Senior High School','Felix Varela Senior High School','American Senior High School','Hialeah Senior High School','Hialeah Gardens Senior High School','Hialeah-Miami Lakes Senior High School','Doral Academy','Design and Architecture Senior High School','New World School of the Arts','MAST Academy','Ransom Everglades School','Gulliver Preparatory School','Belen Jesuit Preparatory School','Christopher Columbus High School','Westminster Christian School','Archbishop Curley-Notre Dame High School','Dr. Michael M. Krop Senior High School','Cypress Bay High School','Marjory Stoneman Douglas High School','Pine Crest School','Western High School','Nova High School'];
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\b(the|of|school|senior|sr)\b/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function schoolCheck(raw){
+ const n=nz(raw);
+ if(n.length<4)return{ok:0,msg:'Enter your full school name.'};
+ if(/^(test|fake|asdf|none|no school|na|idk|home school|homeschool)\b|hogwarts|xavier|hawkins|poop|lol/.test(n))return{ok:0,msg:'That doesn’t look like a real school, so it’s blocked.'};
+ const hit=[...SCHOOLS,...okList()].find(s=>{const m=nz(s);return m===n||(m.length>=8&&lev(m,n)<=1)});
+ return hit?{ok:1,name:hit}:{ok:0,msg:`We couldn’t verify “${raw.trim()}” as a real school. Check the spelling, or ask an admin to add it.`};
+}
+const sget=k=>{try{return sessionStorage.getItem(k)}catch(_){return null}};
+function guard(){if(Date.now()<lockUntil){err('Too many tries. Wait '+Math.ceil((lockUntil-Date.now())/1000)+'s');return false}return true}
+function miss(m){fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;err('Locked for 30 seconds')}else err(m+' ('+(5-fails)+' tries left)')}
+let SU={st:1};
+function suR(){
+ const el=$('#lgu'),st=SU.st;
+ if(SU.young||sget('tsb_young')){el.innerHTML='<p class="err">You need to be 13 or older to join thestakeburnt.</p>';return}
+ el.innerHTML=`<div class="sub" style="text-align:center;font-size:12px">Step ${st} of 4</div>`+(st===1?`<p class="sub">Enter the access code to join thestakeburnt.</p><input id="s1" placeholder="access code" autocomplete="off" autocapitalize="characters"><button class="p" id="b1">Continue</button>`:st===2?`<p class="sub">Age check: enter your date of birth. You must be 13 or older.</p><input id="s2" type="date"><button class="p" id="b2">Continue</button>`:st===3?`<p class="sub">Type your school’s name. We check that it’s a real school.</p><input id="s3" list="sl" placeholder="school name" autocomplete="off"><datalist id="sl">${SCHOOLS.map(s=>`<option value="${s}">`).join('')}</datalist><button class="p" id="b3">Check school</button>`:`<p class="sub">Last step. School: <b>${esc(SU.school)}</b></p><input id="s4" placeholder="username" autocomplete="off" autocapitalize="off"><input id="s5" type="email" placeholder="school email" autocomplete="off"><input id="s6" type="password" placeholder="password (8+ characters)" autocomplete="off"><button class="p" id="b4">Create account</button>`)+(st>1?'<button id="bs" style="margin-top:8px">Start over</button>':'');
+ const go=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
+ go('bs',()=>{SU={st:1};err('');suR()});
+ go('b1',async()=>{if(!guard())return;if(!(window.crypto&&crypto.subtle))return err('Sign up needs a secure (https) page');if(await sha($('#s1').value.trim().toUpperCase())===codeHash()){fails=0;SU.st=2;err('');suR()}else miss('That code isn’t right')});
+ go('b2',()=>{const v=$('#s2').value;if(!v)return err('Enter your date of birth');const d=new Date(v+'T00:00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;if(isNaN(a)||d>n||a>110)return err('Enter a valid date of birth');if(a<13){try{sessionStorage.setItem('tsb_young','1')}catch(_){}SU.young=1;err('');return suR()}SU.minor=a<18;SU.st=3;err('');suR()});
+ go('b3',()=>{const r=schoolCheck($('#s3').value);if(r.ok){SU.school=r.name;SU.st=4;err('');suR()}else err(r.msg)});
+ go('b4',async()=>{
+  const u=$('#s4').value.trim().replace(/^@/,''),em=$('#s5').value.trim(),pw=$('#s6').value;
+  if(!/^[a-z0-9_.]{3,20}$/i.test(u))return err('Username: 3-20 letters, numbers, _ or .');
+  if(/^(thestakeburnt|admin|owner|mod|moderator)$/i.test(u)||U.some(x=>x.u.toLowerCase()===u.toLowerCase()))return err('That username is reserved or taken');
+  if(!/^\S+@\S+\.\S+$/.test(em))return err('Enter your school email');
+  if(pw.length<8)return err('Password needs 8+ characters');
+  const a=ls('tsb_acc',[]);if(a.some(x=>x.u.toLowerCase()===u.toLowerCase()))return err('That username is reserved or taken');
+  a.push({u,h:await sha('pw:'+u.toLowerCase()+':'+pw),sc:SU.school,mn:SU.minor?1:0});lsw('tsb_acc',a);
+  const sc=SU.school;SU={st:1};err('');enter(u,0,sc)});
+}
+function lmode(m){$('#lgs').hidden=m!=='student';$('#lga').hidden=m!=='admin';$('#lgu').hidden=m!=='up';document.querySelectorAll('#lt span').forEach(s=>s.classList.toggle('on',s.dataset.m===m));err('');if(m==='up')suR()}
+$('#sbtn').onclick=async()=>{
+ if(!guard())return;
+ const u=$('#su').value.trim().replace(/^@/,''),p=$('#se').value,acc=ls('tsb_acc',[]).find(x=>x.u.toLowerCase()===u.toLowerCase());
+ if(!(window.crypto&&crypto.subtle))return err('Sign in needs a secure (https) page');
+ if(!acc||await sha('pw:'+acc.u.toLowerCase()+':'+p)!==acc.h)return miss('Wrong username or password');
+ $('#se').value='';fails=0;enter(acc.u,0,acc.sc)};
+let NOTIFS=[];
+function nb(){const n=NOTIFS.filter(x=>!x.r).length,b=$('#nbd');b.hidden=!n;b.textContent=n}
+function notify(i,t){if(!ME.name)return;NOTIFS.unshift({i,t,tm:now(),r:0});nb();toast(i+' '+t)}
+function notifM(){modal(`<h3>🔔 Notifications</h3>${NOTIFS.length?NOTIFS.map(n=>`<div class="rep" ${n.r?'':'style="border-color:var(--bt)"'}>${n.i} ${esc(n.t)}<br><span class="sub">${n.tm}</span></div>`).join(''):'<p class="sub">Nothing yet.</p>'}<button data-a="cl" style="margin-top:8px">Close</button>`);NOTIFS.forEach(n=>n.r=1);nb()}
+$('#bell').onclick=notifM;
+function feedRefresh(){if(!$('#fv').hidden)feed()}
+function engage(pid){
+ const pool=U.filter(u=>!u.ban&&!u.b);if(!pool.length)return;
+ setTimeout(()=>{const p=POSTS.find(x=>x.id===pid);if(!p||p.rm||!ME.name)return;const u=pool[Math.random()*pool.length|0];p.likes++;notify('♥',`@${u.u} liked your post`);feedRefresh()},2500+Math.random()*3000);
+ setTimeout(()=>{const p=POSTS.find(x=>x.id===pid);if(!p||p.rm||!ME.name)return;const u=pool[Math.random()*pool.length|0],t=['lets go','this is fire','lol','nice 🔥','omg same'],x=t[Math.random()*t.length|0];p.cm.push({u:u.id,x});notify('💬',`@${u.u} commented: ${x}`);feedRefresh()},7000+Math.random()*4000);
+}
+function profPosts(id){
+ const a=POSTS.filter(p=>(id>=100?p.au===(uid(id)||{}).u:p.u===id&&(id||p.au===ME.name))&&!p.rm).sort((x,y)=>y.id-x.id);
+ const mh=m=>!m?'':m.t==='vid'?`<video class="pm" src="${m.src}" controls preload="metadata"></video>`:m.t==='img'?`<img class="pm" src="${m.src}" alt="photo">`:`<div class="pm" style="height:140px;background:${m.src}"></div>`;
+ return `<h3 style="padding:0 16px;margin:18px 0 4px">Posts, photos and videos (${a.length})</h3><div style="padding:0 16px">${a.length?a.map(p=>`<div class="fc">${p.x?`<div style="white-space:pre-wrap">${esc(p.x)}</div>`:''}${mh(p.media)}<div class="sub" style="font-size:12px">♥ ${p.likes} · 💬 ${p.cm.length} · ${p.t}</div></div>`).join(''):'<p class="sub">Nothing posted yet.</p>'}</div>`;
+}
+const PEND='Your school is still being reviewed. You can post once an admin approves it.';
+const COUNTRIES=['United States','Canada','Mexico','Brazil','Argentina','Colombia','Chile','United Kingdom','Ireland','France','Germany','Spain','Italy','Netherlands','Sweden','Poland','Turkey','Israel','Egypt','Nigeria','Kenya','South Africa','Saudi Arabia','United Arab Emirates','India','Pakistan','Bangladesh','China','Hong Kong','Taiwan','Japan','South Korea','Philippines','Vietnam','Thailand','Singapore','Malaysia','Indonesia','Australia','New Zealand','Other'];
+SCHOOLS.push('Taipei First Girls High School','Taipei Municipal Jianguo High School','Taipei Municipal Chenggong High School','National Taiwan Normal University Affiliated High School','Taipei American School','Taipei European School','Taichung First Senior High School','Taichung Girls Senior High School','Tainan First Senior High School','Kaohsiung Senior High School','Kaohsiung Girls Senior High School','Hsinchu Senior High School','北一女中','臺北市立第一女子高級中學','建國中學','臺北市立建國高級中學','成功高中','師大附中','台中一中','台中女中','台南一中','高雄中學','高雄女中','新竹高中','Kaisei High School','Nada High School','Azabu High School','Hibiya High School','開成高等学校','灑高等学校','麻布高等学校','東京都立日比谷高等学校','Seoul Science High School','Korea Science Academy of KAIST','Daewon Foreign Language High School','Hanyoung Foreign Language High School','Gyeonggi High School','Seoul International School','Beijing No. 4 High School','Shanghai High School','Shenzhen Middle School','Hong Kong International School','Diocesan Boys School','La Salle College','Island School','Chinese International School','Raffles Institution','Hwa Chong Institution','Anglo-Chinese School Independent','Nanyang Girls High School','Raffles Girls School','Singapore American School','United World College of South East Asia','The Doon School','Mayo College','Welham Girls School','Bishop Cotton Boys School','La Martiniere College','Delhi Public School R.K. Puram','Modern School Barakhamba Road','Woodstock School','Eton College','Harrow School','Winchester College','Westminster School','Rugby School','Wycombe Abbey','Christ’s Hospital','Upper Canada College','Havergal College','Trinity College School','Lakefield College School','Ridley College','Crescent School','Melbourne Grammar School','Scotch College Melbourne','Geelong Grammar School','Sydney Grammar School','Brisbane Grammar School','Hale School','Auckland Grammar School','Wellington College','Lycée Louis-le-Grand','Lycée Henri-IV','Lycée Condorcet','Colégio Pedro II','Colegio Nacional de Buenos Aires','Gimnasio Moderno','Instituto Nacional General José Miguel Carrera');
+const BADSCH=/^(test|fake|asdf|none|no school|na|idk|home school|homeschool)\b|hogwarts|xavier|hawkins|poop|lol/;
+const SCHLIKE=/school|academy|college|prep|elementary|primary|middle|junior|secondary|high|gymnasium|institut|montessori|lyceum|lycée|lycee|collège|école|ecole|escuela|colegio|instituto|liceo|schule|grundschule|scuola|escola|colégio|szko[łl]a|okul|lise|sekolah|trường|โรงเรียน|小學|小学|國小|国小|國中|国中|初中|中學|中学|高中|高級|学校|學校|学院|초등학교|중학교|고등학교|학교/i;
+const rvq=()=>ls('tsb_rv',[]);
+function schoolCheck(raw){
+ const t=raw.trim(),n=nz(raw);
+ if(n.length<3)return{ok:0,msg:'Enter your full school name.'};
+ if(BADSCH.test(n))return{ok:0,msg:'That doesn’t look like a real school, so it’s blocked.'};
+ const hit=[...SCHOOLS,...okList()].find(s=>{const m=nz(s);return m===n||(m.length>=8&&lev(m,n)<=1)});
+ if(hit)return{ok:1,name:hit};
+ if(SCHLIKE.test(t)&&(t.split(/\s+/).length>=2||/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]{3,}/.test(t)))return{ok:2,name:t};
+ return{ok:0,msg:`“${t}” doesn’t look like a school name, so it’s blocked. Use the full name, like “Lincoln Elementary School”.`};
+}
+function schoolsHtml(){
+ const q=rvq();
+ return q.length?'<p class="sub" style="font-size:12px">These schools weren’t on the verified list. Look each one up, then approve or reject.</p>'+q.map((r,i)=>`<div class="rep"><b>${esc(r.school)}</b> <span class="sub">${esc(r.lv||'')} · ${esc(r.co||'')}</span><br><span class="sub">requested by @${esc(r.u)} · ${r.t}</span><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><a href="https://www.google.com/search?q=${encodeURIComponent(r.school+' school '+(r.co||''))}" target="_blank" rel="noopener" style="font-size:13px">Search it</a><button class="p" data-a="sok" data-i="${i}" style="padding:3px 8px">Approve</button><button data-a="sno" data-i="${i}" style="padding:3px 8px">Reject</button></div></div>`).join(''):'<p>No schools waiting for review.</p>';
+}
+function suR(){
+ const el=$('#lgu'),st=SU.st;
+ if(SU.young||sget('tsb_young')){el.innerHTML='<p class="err">You need to be 13 or older to join thestakeburnt.</p>';return}
+ const s3=`<p class="sub">Tell us about your school (elementary through high school, anywhere in the world).</p><select id="s3c">${COUNTRIES.map(c=>`<option ${c===(SU.co||'United States')?'selected':''}>${c}</option>`).join('')}</select><select id="s3l"><option>Elementary / Primary</option><option>Middle / Junior high</option><option selected>High / Secondary</option></select><input id="s3" placeholder="type your school’s full name" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="p" id="b3">Check school</button>`;
+ const s4=`<p class="sub">Last step. School: <b>${esc(SU.school||'')}</b></p>${SU.sv?'':'<p class="sub" style="font-size:12px">This school isn’t on our verified list yet, so an admin will review it. You can browse now and post once it’s approved.</p>'}<input id="s4" placeholder="username" autocomplete="off" autocapitalize="off"><input id="s5" type="email" placeholder="school email" autocomplete="off"><input id="s6" type="password" placeholder="password (8+ characters)" autocomplete="off"><button class="p" id="b4">Create account</button>`;
+ el.innerHTML=`<div class="sub" style="text-align:center;font-size:12px">Step ${st} of 4</div>`+(st===1?`<p class="sub">Enter the access code to join thestakeburnt.</p><input id="s1" placeholder="access code" autocomplete="off" autocapitalize="characters"><button class="p" id="b1">Continue</button>`:st===2?`<p class="sub">Age check: enter your date of birth. You must be 13 or older.</p><input id="s2" type="date"><button class="p" id="b2">Continue</button>`:st===3?s3:s4)+(st>1?'<button id="bs" style="margin-top:8px">Start over</button>':'');
+ const go=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
+ go('bs',()=>{SU={st:1};err('');suR()});
+ go('b1',async()=>{if(!guard())return;if(!(window.crypto&&crypto.subtle))return err('Sign up needs a secure (https) page');if(await sha($('#s1').value.trim().toUpperCase())===codeHash()){fails=0;SU.st=2;err('');suR()}else miss('That code isn’t right')});
+ go('b2',()=>{const v=$('#s2').value;if(!v)return err('Enter your date of birth');const d=new Date(v+'T00:00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;if(isNaN(a)||d>n||a>110)return err('Enter a valid date of birth');if(a<13){try{sessionStorage.setItem('tsb_young','1')}catch(_){}SU.young=1;err('');return suR()}SU.minor=a<18;SU.st=3;err('');suR()});
+ go('b3',()=>{const r=schoolCheck($('#s3').value);if(!r.ok)return err(r.msg);SU.school=r.name;SU.sv=r.ok===1;SU.co=$('#s3c').value;SU.lv=$('#s3l').value;SU.st=4;err('');suR()});
+ go('b4',async()=>{
+  const u=$('#s4').value.trim().replace(/^@/,''),em=$('#s5').value.trim(),pw=$('#s6').value;
+  if(!/^[a-z0-9_.]{3,20}$/i.test(u))return err('Username: 3-20 letters, numbers, _ or .');
+  if(/^(thestakeburnt|admin|owner|mod|moderator)$/i.test(u)||U.some(x=>x.u.toLowerCase()===u.toLowerCase()))return err('That username is reserved or taken');
+  if(!/^\S+@\S+\.\S+$/.test(em))return err('Enter your school email');
+  if(pw.length<8)return err('Password needs 8+ characters');
+  const a=ls('tsb_acc',[]);if(a.some(x=>x.u.toLowerCase()===u.toLowerCase()))return err('That username is reserved or taken');
+  const sc=SU.school,pend=!SU.sv;
+  a.push({u,h:await sha('pw:'+u.toLowerCase()+':'+pw),sc,co:SU.co,lv:SU.lv,mn:SU.minor?1:0,st:pend?'pend':'ok'});lsw('tsb_acc',a);
+  if(pend){const q=rvq();q.push({u,school:sc,co:SU.co,lv:SU.lv,t:now()});lsw('tsb_rv',q)}
+  SU={st:1};err('');enter(u,0,sc);
+  if(pend){ME.pend=1;setTimeout(()=>notify('📝','Your school is being reviewed. You can browse now and post once it’s approved.'),1500)}});
+}
+$('#sbtn').onclick=async()=>{
+ if(!guard())return;
+ const u=$('#su').value.trim().replace(/^@/,''),p=$('#se').value,acc=ls('tsb_acc',[]).find(x=>x.u.toLowerCase()===u.toLowerCase());
+ if(!(window.crypto&&crypto.subtle))return err('Sign in needs a secure (https) page');
+ if(!acc||await sha('pw:'+acc.u.toLowerCase()+':'+p)!==acc.h)return miss('Wrong username or password');
+ if(acc.st==='rej')return err('This account is blocked. Ask an admin if you think that’s a mistake.');
+ $('#se').value='';fails=0;enter(acc.u,0,acc.sc);if(acc.st==='pend')ME.pend=1};
+const _oc=openComposer;openComposer=()=>{if(ME.pend){toast(PEND);return}_oc()};$('#mp').onclick=openComposer;
+const _sd=send;send=()=>{if(ME.pend){toast(PEND);return}_sd()};$('#ms').onclick=send;
+const _suR=suR;suR=function(){_suR();const b=$('#b4');if(b){const f=b.onclick;b.onclick=()=>{if(/^(thestakeburnt|furio)$/i.test($('#s4').value.trim().replace(/^@/,'')))return err('That username is reserved');return f()}}};
+const OWN=['thestakeburnt','furio'],otherOwn=()=>ME.name.toLowerCase()==='furio'?'thestakeburnt':'furio';
+function swl(){const s=$('#swa');s.hidden=!ME.owner;if(ME.owner)s.textContent='⇄ Switch to @'+otherOwn()}
+function swapTo(n){if(!ME.owner)return;ME={name:n,admin:1,owner:1};$('#pf').hidden=true;close();showV('home');$('#mh').textContent='@'+n;loadP();hdr();NOTIFS=[];nb();$('#adm').hidden=false;admin();people();msgs();swl();toast('Switched to @'+n)}
+const _en=enter;enter=function(a,b,c){_en(a,b,c);swl()};
+$('#swa').onclick=()=>swapTo(otherOwn());
+$('#so').addEventListener('click',()=>{$('#swa').hidden=true});
+let LINK=[],CONF='';
+function swl(){const s=$('#swa');s.hidden=!ME.name||DEMO;s.textContent='\u21c4 Switch accounts'}
+function link(){if(!ME.name)return;const add=n=>{if(!LINK.some(x=>x.u.toLowerCase()===n.toLowerCase()))LINK.push({u:n})};add(ME.name);if(ME.owner&&OWN.includes(ME.name.toLowerCase()))OWN.forEach(add)}
+function postEnter(name,isA){
+ $('#lback').hidden=true;
+ const acc=isA?null:ls('tsb_acc',[]).find(x=>x.u.toLowerCase()===name.toLowerCase());
+ if(acc){if(acc.st==='pend')ME.pend=1;if(acc.rl){ME.admin=1;ME.owner=acc.rl==='owner';$('#adm').hidden=false;admin();setTimeout(()=>notify('\ud83d\udee1',acc.rl==='owner'?'You\u2019re an owner of thestakeburnt.':'You\u2019re an admin of thestakeburnt.'),1200)}}
+ link();swl();
+}
+const _en2=enter;enter=function(a,b,c){_en2(a,b,c);postEnter(a,b)};
+function swapTo(n){
+ const hard=OWN.includes(n.toLowerCase()),acc=hard?null:ls('tsb_acc',[]).find(x=>x.u.toLowerCase()===n.toLowerCase());
+ if(!hard&&(!acc||acc.st==='rej')){LINK=LINK.filter(l=>l.u.toLowerCase()!==n.toLowerCase());toast('That account isn\u2019t available anymore');return switchM()}
+ ME=hard?{name:n,admin:1,owner:1}:{name:acc.u,admin:acc.rl?1:0,owner:acc.rl==='owner'?1:0,pend:acc.st==='pend'?1:0};
+ $('#pf').hidden=true;close();showV('home');$('#mh').textContent='@'+ME.name;loadP();if(acc&&acc.sc&&!ls('tsb_p_'+acc.u,null))PROF.school=acc.sc;hdr();NOTIFS=[];nb();$('#adm').hidden=!ME.admin;admin();people();msgs();swl();toast('Switched to @'+ME.name);
+}
+function switchM(){
+ const rows=LINK.map(l=>{const cur=l.u.toLowerCase()===ME.name.toLowerCase(),hard=OWN.includes(l.u.toLowerCase()),acc=hard?null:ls('tsb_acc',[]).find(x=>x.u.toLowerCase()===l.u.toLowerCase()),rl=hard?'owner':(acc&&acc.rl)||'';return`<div class="ur"><span><b>@${esc(l.u)}</b> <span class="sub">${rl==='owner'?'\ud83d\udc51 owner':rl==='admin'?'\ud83d\udee1 admin':'member'}${cur?' \u00b7 current':''}</span></span><span>${cur?'':`<button class="p" data-a="swt" data-i="${esc(l.u)}" style="padding:3px 8px">Switch</button> `}<button data-a="swo" data-i="${esc(l.u)}" style="padding:3px 8px">Sign out</button></span></div>`}).join('');
+ modal(`<h3>\u21c4 Accounts on this device</h3>${rows}<div style="display:grid;gap:8px;margin-top:10px"><button class="p" data-a="swn">+ New account</button><button data-a="swe">Add existing account</button></div><p class="sub" style="font-size:11px">Accounts stay here until you sign out of them. Hitting Sign out up top signs out of all of them.</p><button data-a="cl" style="margin-top:6px">Close</button>`);
+}
+function openLogin(m){close();$('#pf').hidden=true;$('#w').hidden=true;$('#post').hidden=true;$('#lg').hidden=false;$('#lback').hidden=false;lmode(m)}
+$('#lback').onclick=()=>{$('#lg').hidden=true;$('#w').hidden=false;$('#post').hidden=false;$('#lback').hidden=true};
+$('#swa').onclick=switchM;
+$('#so').addEventListener('click',()=>{LINK=[];$('#lback').hidden=true});
+function setRole(u,r){const a=ls('tsb_acc',[]),ac=a.find(x=>x.u===u);if(!ac||!ME.owner)return;if(r)ac.rl=r;else delete ac.rl;lsw('tsb_acc',a);ownerM();toast(r?'@'+u+(r==='owner'?' is now an owner':' is now an admin'):'Removed the role from @'+u)}
+function banReal(name){const nm=String(name).toLowerCase(),a=ls('tsb_acc',[]),ac=a.find(x=>x.u.toLowerCase()===nm);if(ac){ac.st='rej';lsw('tsb_acc',a)}POSTS.forEach(p=>{if(!p.u&&p.au&&p.au.toLowerCase()===nm)p.rm=1});LINK=LINK.filter(l=>l.u.toLowerCase()!==nm)}
+function staffHtml(){
+ const a=ls('tsb_acc',[]);
+ const hard=OWN.map(n=>`<div class="ur"><span><b>@${n}</b> <span class="sub">\ud83d\udc51 founder owner (signs in with the admin code)</span></span></div>`).join('');
+ const btn=(act,u,t,cls)=>`<button class="${cls||''}" data-a="${act}" data-i="${esc(u)}" style="padding:3px 8px">${t}</button>`;
+ return `<p class="sub" style="font-size:12px">Real accounts made on this device. Promote people you trust. Admins review reports. Owners can also ban, promote and change settings.</p>`+hard+(a.length?a.map(x=>{const rl=x.rl||'';return`<div class="ur"><span><b>@${esc(x.u)}</b> <span class="sub">${esc(x.sc||'')}${rl==='owner'?' \u00b7 \ud83d\udc51 owner':rl==='admin'?' \u00b7 \ud83d\udee1 admin':''}${x.st==='rej'?' \u00b7 BANNED':''}${x.st==='pend'?' \u00b7 school pending':''}</span></span><span style="display:flex;gap:4px;flex-wrap:wrap">${(!rl?btn('rla',x.u,'Make admin'):'')+(rl!=='owner'?(CONF===x.u?btn('rlo2',x.u,'Confirm owner','p'):btn('rlo',x.u,'Make owner')):'')+(rl?btn('rlx',x.u,'Remove role'):'')}${btn('acb',x.u,x.st==='rej'?'Unban':'Ban',x.st==='rej'?'':'p')}</span></div>`}).join(''):'<p>No real accounts yet. People show up here after they sign up.</p>');
+}
+let DEMO=false;
+const SEED=JSON.stringify({U,POSTS,C,HOT,G});
+const realId=name=>{const u=U.find(x=>x.u.toLowerCase()===String(name||'').toLowerCase());return u?u.id:0};
+function pushNote(target,i,t){const k='tsb_nt_'+String(target).toLowerCase(),l=ls(k,[]);l.unshift({i,t,tm:now(),r:0});lsw(k,l.slice(0,50))}
+function savePosts(){
+ const slim=POSTS.map(p=>({id:p.id,au:p.au,x:p.x,media:p.media,lk:p.lk||[],cm:p.cm,t:p.t,pin:p.pin,rm:p.rm}));
+ try{localStorage.setItem('tsb_posts',JSON.stringify(slim))}catch(_){
+  try{localStorage.setItem('tsb_posts',JSON.stringify(slim.map(p=>p.media&&p.media.t==='vid'?{...p,media:null}:p)));toast('A video was too big to keep after a refresh')}catch(__){toast('Browser storage is full')}
+ }
+}
+function realLoad(n){
+ const me=n.toLowerCase(),accs=ls('tsb_acc',[]);
+ const names=[...accs.filter(a=>a.st!=='rej').map(a=>({u:a.u,sc:a.sc})),...OWN.map(o=>({u:o,sc:''}))];
+ const fl=k=>ls('tsb_f_'+k.toLowerCase(),[]),mine=fl(me);
+ U.length=0;
+ names.forEach((a,i)=>{const k=a.u.toLowerCase();if(k===me)return;const pr=ls('tsb_p_'+a.u,null)||{},th=fl(k);U.push({id:100+i,n:pr.dn||a.u,u:a.u,s:pr.school||a.sc||'',bio:pr.bio||'',pfp:pr.pfp||null,bn:pr.bn||null,ing:mine.includes(k)?1:0,fol:th.includes(me)?1:0,fc:names.filter(z=>fl(z.u).includes(k)).length,gc:th.length})});
+ POSTS.length=0;
+ ls('tsb_posts',[]).forEach(p=>{p.u=0;p.lk=p.lk||[];p.cm=p.cm||[];p.likes=p.lk.length;p.liked=p.lk.includes(me)?1:0;POSTS.push(p)});
+ PID=POSTS.reduce((m,p)=>Math.max(m,p.id),0);
+ const dm=ls('tsb_dm',{});C=[];
+ Object.keys(dm).forEach(k=>{const[a,b]=k.split('|');if(a!==me&&b!==me)return;const o=a===me?b:a,u=U.find(x=>x.u.toLowerCase()===o);if(!u||!dm[k].length)return;C.push({u:u.id,m:dm[k].map(m=>({me:m.f.toLowerCase()===me?1:0,x:m.x,t:m.t}))})});
+ REP=ls('tsb_rep',[]);G.length=0;ls('tsb_groups',[]).forEach(g=>G.push({id:g.id,n:g.n,desc:g.desc,priv:g.priv,ic:g.ic,own:g.own,mem:g.mem,rqAll:g.rq||[],m:g.mem.filter(x=>x!==me).length,j:g.mem.includes(me)?1:0,rq:(g.rq||[]).includes(me)?1:0}));NOTIFS=ls('tsb_nt_'+me,[]);
+ const st=ls('tsb_set',null);if(st){Object.assign(SET,st.SET||{});if(st.BAD)BAD=st.BAD}
+}
+function realFollow(n){const u=uid(n);if(!u)return;const me=ME.name.toLowerCase(),l=ls('tsb_f_'+me,[]),k=u.u.toLowerCase(),i=l.indexOf(k);if(i>=0)l.splice(i,1);else{l.push(k);pushNote(u.u,'\u2795','@'+ME.name+' started following you')}lsw('tsb_f_'+me,l);realLoad(ME.name);people();toast((i>=0?'Unfollowed @':'Following @')+u.u)}
+function realInit(n){U.length=0;G.length=0;HOT=[];C=[];REP=[];NOTIFS=[];sel=0;tab='You May Know';nick={};nickOpen=null;Object.assign(SET,{up:1,dms:1,post:1});BAD=['idiot','loser','stupid','ugly'];realLoad(n)}
+function demoInit(){const s=JSON.parse(SEED);U.length=0;U.push(...s.U);POSTS.length=0;POSTS.push(...s.POSTS);C=s.C;HOT=s.HOT;G.length=0;G.push(...s.G);PID=4;REP=[];NOTIFS=[];sel=1;tab='You May Know';nick={};Object.assign(SET,{up:1,dms:1,post:1});BAD=['idiot','loser','stupid','ugly']}
+function hot(){
+ const q=$('#q').value.toLowerCase();
+ const items=DEMO?HOT.map(h=>({t:h.t,c:h.c+' talking',a:'ht'})):POSTS.filter(p=>!p.rm&&p.x&&(p.likes||0)+p.cm.length>0).sort((a,b)=>(b.likes+b.cm.length)-(a.likes+a.cm.length)).slice(0,5).map(p=>({t:p.x.slice(0,60),c:(p.likes+p.cm.length)+' reactions',a:'nav'}));
+ $('#hot').innerHTML='<h3>Hot Topics Right Now</h3>'+(items.filter(h=>!q||h.t.toLowerCase().includes(q)).map(h=>`<div class="ht" data-a="${h.a}" data-i="${h.a==='nav'?'feed':esc(h.t)}"><span>${esc(h.t)}</span><small>${h.c}</small></div>`).join('')||'<p class="sub">Nothing trending yet. Post something and get people talking!</p>');
+}
+const _nf=notify;notify=function(i,t){if(!DEMO&&t==='Welcome to thestakeburnt!')return;_nf(i,t);if(!DEMO&&ME.name)lsw('tsb_nt_'+ME.name.toLowerCase(),NOTIFS)};
+const _nm=notifM;notifM=function(){_nm();if(!DEMO&&ME.name)lsw('tsb_nt_'+ME.name.toLowerCase(),NOTIFS)};$('#bell').onclick=notifM;
+const _fd=feed;feed=function(){if(!DEMO&&ME.name)savePosts();_fd()};
+const _eg=engage;engage=function(p){if(DEMO)_eg(p)};
+const _om=ownerM;ownerM=function(){if(!DEMO)lsw('tsb_set',{SET,BAD});_om()};
+const _ms=msgs;msgs=function(){_ms();if(!DEMO){const u=sel&&uid(sel);$('#mi').placeholder=u?'Message @'+u.u+'\u2026':'Pick someone to message'}};
+const _pp=people;people=function(){_pp();if(!DEMO){const el=$('#pp');if(tab==='Groups')el.insertAdjacentHTML('afterbegin','<p class="sub" style="padding:14px">Groups are coming soon.</p>');else el.innerHTML=el.innerHTML.replace('Nobody here yet.','No one here yet. Invite your friends to join thestakeburnt!')}};
+const _sd3=send;send=function(){
+ if(DEMO)return _sd3();
+ const i=$('#mi'),x=i.value.trim();if(!x)return;
+ if(ME.pend){toast(PEND);return}if(!SET.dms&&!ME.owner){toast('Messaging is turned off by the owner');return}
+ const u=sel&&uid(sel);if(!u){toast('Pick someone to message first');return}
+ if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}
+ const me=ME.name.toLowerCase(),k=[me,u.u.toLowerCase()].sort().join('|'),dm=ls('tsb_dm',{});
+ (dm[k]=dm[k]||[]).push({f:ME.name,x,t:now()});lsw('tsb_dm',dm);pushNote(u.u,'\ud83d\udcac','@'+ME.name+' sent you a message');
+ i.value='';realLoad(ME.name);msgs();
+};$('#ms').onclick=send;
+const _sw=swapTo;swapTo=function(n){_sw(n);if(!DEMO){realLoad(ME.name);people();hot();msgs();feedRefresh();nb()}};
+const _a2=admin;admin=function(){if(!DEMO&&ME.name)lsw('tsb_rep',REP);_a2()};
+const _en3=enter;enter=function(a,b,c){const d=!!window._demoNext;window._demoNext=0;DEMO=d;d?demoInit():realInit(a);_en3(a,b,c);tabsR();people();hot();msgs();feedRefresh();nb();$('#dbn').hidden=!d;swl()};
+$('#demo').onclick=()=>{window._demoNext=1;enter('guest',0)};
+$('#dsu').onclick=()=>{$('#so').click();lmode('up')};
+$('#so').addEventListener('click',()=>{$('#dbn').hidden=true;DEMO=false});
+window.addEventListener('storage',e=>{if(DEMO||!ME.name||!e.key||!e.key.startsWith('tsb_')||e.key==='tsb_sig')return;const before=NOTIFS.filter(x=>!x.r).length;realLoad(ME.name);people();hot();msgs();feedRefresh();nb();if(NOTIFS.filter(x=>!x.r).length>before)toast('\ud83d\udd14 '+NOTIFS[0].t)});
+function applySchool(){const el=$('#es');if(!el)return'';const v=el.value.trim();if(!v||v===PROF.school)return'';const r=schoolCheck(v);if(r.ok===1){PROF.school=r.name;return''}if(r.ok===2){const q=rvq();q.push({u:ME.name,school:v,co:'',lv:'',t:now(),kind:'profile'});lsw('tsb_rv',q);return'Sent your new school to the admins for approval'}return r.msg}
+let VAT='You May Know',VAP=0,RIO=null,RMUTE=true,GCONF='',CALL=null;
+const VATABS=['You May Know','Following','Followers','Friends','Groups','Messages'];
+function vaItems(t){
+ if(t==='Groups')return G.map((g,i)=>({k:'g',g,i}));
+ if(t==='Messages')return C.filter(c=>uid(c.u)&&c.m.length).map(c=>({k:'c',c}));
+ let a=U.filter(u=>!u.b&&!u.ban);
+ if(t==='Followers')a=a.filter(u=>u.fol);else if(t==='Friends')a=a.filter(u=>u.fol&&u.ing);else if(t==='Following')a=a.filter(u=>u.ing);else a=a.filter(u=>!u.ing);
+ return a.map(u=>({k:'u',u}));
+}
+function vaRow(it){
+ if(it.k==='u'){const u=it.u;return`<div class="card"><div class="av" data-a="pro" data-i="${u.id}" style="cursor:pointer">${ini(u)}</div><div class="t"><div class="nm">${esc(nick[u.id]||u.n)} <span class="sub">@${esc(u.u)} · ${esc(u.s)}</span></div><div class="acts"><a data-a="pro" data-i="${u.id}">View Profile</a> · <a data-a="vafol" data-i="${u.id}">${u.ing?'Unfollow':'Follow'}</a> · <a data-a="vamsg" data-i="${u.id}">Message</a> · <a data-a="call" data-i="${u.id}">Call</a></div></div></div>`}
+ if(it.k==='g'){const g=it.g;return`<div class="card"><div class="av">${esc(g.ic||'👥')}</div><div class="t"><div class="nm">${esc(g.n)}</div><div class="sub">${g.m+g.j} members${g.priv==='private'?' · 🔒':''}</div><div class="acts"><a data-a="gopen" data-i="${it.i}">Open</a> · <a data-a="grp" data-i="${it.i}">${g.j?'Leave':(g.priv==='private'?(g.rq?'Requested':'Request'):'Join')}</a></div></div></div>`}
+ const c=it.c,u=uid(c.u),l=c.m[c.m.length-1];
+ return`<div class="card" data-a="vac" data-i="${c.u}" style="cursor:pointer"><div class="av">${ini(u)}</div><div class="t"><div class="nm">${esc(u.n)} <span class="sub">@${esc(u.u)}</span></div><div class="sub">${esc(l.x)} · ${l.t}</div></div></div>`;
+}
+function vaDraw(){
+ const el=$('#va');if(el.hidden)return;
+ const items=vaItems(VAT),pages=Math.max(1,Math.ceil(items.length/10));VAP=Math.min(VAP,pages-1);
+ let pg='';for(let p=0;p<pages;p++)pg+=`<div>${items.slice(p*10,p*10+10).map(vaRow).join('')||'<p class="sub" style="padding:14px">Nothing here yet.</p>'}</div>`;
+ el.innerHTML=`<div style="max-width:640px;margin:0 auto;padding:12px 0"><div style="display:flex;align-items:center;gap:10px;padding:0 14px"><button data-a="vax">← Back</button><b style="font-size:20px">View All</b><span class="sub">${items.length} total</span></div><div class="tabs" style="padding:0 10px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap">${VATABS.map(t=>`<span class="${t===VAT?'on':''}" data-a="vat" data-i="${t}">${t}</span>`).join('')}</div><div class="vap" id="vap">${pg}</div><div class="dots">${Array.from({length:pages},(_,i)=>`<i class="${i===VAP?'on':''}" data-a="vapg" data-i="${i}"></i>`).join('')}</div><div style="display:flex;justify-content:center;gap:10px;align-items:center"><button data-a="vapv">‹ Prev</button><span class="sub" id="vpg">Page ${VAP+1} of ${pages}</span><button data-a="vanx">Next ›</button></div><p class="sub" style="text-align:center;font-size:12px">Swipe sideways to flip pages</p></div>`;
+ const v=$('#vap');v.scrollLeft=VAP*v.clientWidth;
+ v.onscroll=()=>{const i=Math.round(v.scrollLeft/v.clientWidth);if(i!==VAP){VAP=i;document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===VAP));$('#vpg').textContent='Page '+(VAP+1)+' of '+pages}};
+}
+function vaGo(i){const pages=Math.max(1,Math.ceil(vaItems(VAT).length/10));VAP=Math.max(0,Math.min(pages-1,i));const v=$('#vap');if(v)v.scrollTo({left:VAP*v.clientWidth,behavior:'smooth'});document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===VAP));const p=$('#vpg');if(p)p.textContent='Page '+(VAP+1)+' of '+pages}
+function openVA(t){VAT=VATABS.includes(t)?t:'You May Know';VAP=0;$('#va').hidden=false;vaDraw();$('#va').scrollTop=0}
+const _pp2=people;people=function(){_pp2();vaDraw()};
+const _ms2=msgs;msgs=function(){_ms2();vaDraw()};
+$('#mva').onclick=()=>openVA('Messages');
+function showV(v){$('#fv').hidden=v!=='feed';document.querySelector('main').hidden=v==='feed'||v==='reels';document.querySelectorAll('#nv span').forEach(s=>s.classList.toggle('on',s.dataset.i===v));$('#rv').hidden=v!=='reels';if(v==='feed')feed();if(v==='reels')reels();else stopReels()}
+function toggleLike(n){const p=POSTS.find(x=>x.id===n);if(!p)return null;if(DEMO){p.liked=p.liked?0:1;p.likes+=p.liked?1:-1}else{const me=ME.name.toLowerCase();p.lk=p.lk||[];const k=p.lk.indexOf(me);if(k>=0)p.lk.splice(k,1);else{p.lk.push(me);if(p.au&&p.au.toLowerCase()!==me)pushNote(p.au,'\u2665','@'+ME.name+' liked your post')}p.likes=p.lk.length;p.liked=k>=0?0:1;savePosts()}return p}
+function addComment(n,x){const p=POSTS.find(y=>y.id===n);if(!p)return false;if(ME.pend){toast(PEND);return false}if(!SET.post&&!ME.owner){toast('Posting is paused right now');return false}if(BAD.some(b=>x.toLowerCase().includes(b))){toast('Blocked by the auto-filter');return false}p.cm.push({u:0,a:ME.name,x});if(!DEMO){if(p.au&&p.au.toLowerCase()!==ME.name.toLowerCase())pushNote(p.au,'\ud83d\udcac','@'+ME.name+' commented: '+x.slice(0,40));savePosts()}return true}
+function reelCm(n){const p=POSTS.find(x=>x.id===n);if(!p)return;modal(`<h3>💬 Comments</h3>${p.cm.length?p.cm.map(c=>`<div class="cmt"><b>@${esc(c.u?uid(c.u).u:(c.a||ME.name))}</b> ${esc(c.x)}</div>`).join(''):'<p class="sub">No comments yet.</p>'}<div class="cin"><input id="rci" placeholder="Write a comment…" autocomplete="off"><button data-a="rcs" data-i="${n}">Send</button></div><button data-a="cl" style="margin-top:8px">Close</button>`)}
+function reelHtml(p){
+ const u=p.u?uid(p.u):null,h=u?u.u:(p.au||ME.name),m=p.media,mine=!p.u&&(!p.au||p.au===ME.name);
+ const plain=!m||m.t==='grad',bg=plain?`background:${m&&m.t==='grad'?m.src:GR[p.id%GR.length]}`:'';
+ const body=plain?`<div class="rt">${esc(p.x||'')}</div>`:m.t==='vid'?`<video src="${m.src}" loop ${RMUTE?'muted':''} playsinline preload="metadata"></video>`:`<img src="${m.src}" alt="">`;
+ return`<div class="rl" style="${bg}">${body}<div class="ro"><b>@${esc(h)}</b>${p.x&&!plain?`<div>${esc(p.x)}</div>`:''}<div style="opacity:.7;font-size:12px">${p.t}</div></div><div class="rs"><button data-a="rlk" data-i="${p.id}">${p.liked?'\u2665':'\u2661'}<small style="display:block;font-size:10px">${p.likes}</small></button><button data-a="rcm" data-i="${p.id}">💬<small style="display:block;font-size:10px">${p.cm.length}</small></button><button data-a="rmu">${RMUTE?'🔇':'🔊'}</button>${mine?'':`<button data-a="prp" data-i="${p.id}">⚑</button>`}</div></div>`;
+}
+function reels(){
+ const L=POSTS.filter(p=>!p.rm&&!(p.u&&uid(p.u)&&uid(p.u).ban)).sort((a,b)=>((b.media&&b.media.t!=='grad')?1:0)-((a.media&&a.media.t!=='grad')?1:0)||b.id-a.id);
+ stopReels();
+ $('#rv').innerHTML='<button class="rx" data-a="rx">✕ Back</button>'+(L.length?L.map(reelHtml).join(''):'<div class="rl"><div class="rt">No posts yet.<br>Make the first one!</div></div>');
+ RIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{root:$('#rv'),threshold:[.6]});
+ document.querySelectorAll('#rv video').forEach(v=>RIO.observe(v));
+}
+function stopReels(){if(RIO){RIO.disconnect();RIO=null}document.querySelectorAll('#rv video').forEach(v=>v.pause())}
+function gStore(id,fn){const l=ls('tsb_groups',[]),x=l.find(y=>y.id===id);if(x)fn(x);lsw('tsb_groups',l);realLoad(ME.name)}
+function groupNew(){modal(`<h3>👥 Make a group</h3><label class="gl">Name<input id="gn" maxlength="40" placeholder="Group name" autocomplete="off"></label><label class="gl">Description<textarea id="gd" maxlength="160" placeholder="What’s this group about?"></textarea></label><label class="gl">Icon (an emoji)<input id="gi" maxlength="4" value="👥"></label><label class="gl">Privacy<select id="gp"><option value="public">Public: anyone can join</option><option value="private">Private: people have to request to join</option></select></label><button class="p" data-a="gmk">Create group</button> <button data-a="cl">Cancel</button>`)}
+function makeGroup(){
+ if(ME.pend){toast(PEND);return}
+ const n=$('#gn').value.trim(),d=$('#gd').value.trim(),ic=[...($('#gi').value.trim()||'👥')].slice(0,2).join(''),pv=$('#gp').value,me=ME.name.toLowerCase();
+ if(n.length<3){toast('Give your group a name (3+ characters)');return}
+ if(BAD.some(b=>(n+' '+d).toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}
+ if(DEMO)G.push({id:'d'+Date.now(),n,desc:d,priv:pv,ic,own:ME.name,mem:[me],rqAll:[],m:0,j:1,rq:0});
+ else{const l=ls('tsb_groups',[]);l.push({id:'g'+Date.now(),n,desc:d,priv:pv,ic,own:ME.name,mem:[me],rq:[]});lsw('tsb_groups',l);realLoad(ME.name)}
+ close();tab='Groups';tabsR();people();toast('Created '+n);
+}
+function groupAct(i){
+ const g=G[i];if(!g)return;if(ME.pend){toast(PEND);return}
+ if(DEMO){g.j=g.j?0:1;people();toast(g.j?'Joined '+g.n:'Left '+g.n);return}
+ const me=ME.name.toLowerCase(),own=g.own&&g.own.toLowerCase()===me;
+ if(g.j){if(own){toast('Owners can’t leave. Delete the group in Settings instead.');return}gStore(g.id,x=>{x.mem=x.mem.filter(m=>m!==me)});toast('Left '+g.n)}
+ else if(g.priv==='private'){if(g.rq){gStore(g.id,x=>{x.rq=(x.rq||[]).filter(m=>m!==me)});toast('Request cancelled')}else{gStore(g.id,x=>{(x.rq=x.rq||[]).push(me)});if(g.own)pushNote(g.own,'\ud83d\udc65','@'+ME.name+' wants to join '+g.n);toast('Request sent')}}
+ else{gStore(g.id,x=>{x.mem.push(me)});toast('Joined '+g.n)}
+ people();
+}
+function groupOpen(i){
+ const g=G[i];if(!g)return;const mine=g.own&&ME.name&&g.own.toLowerCase()===ME.name.toLowerCase();
+ modal(`<h3>${esc(g.ic||'👥')} ${esc(g.n)}</h3><p class="sub">${g.priv==='private'?'🔒 Private group':'🌐 Public group'} · ${g.m+g.j} members${g.own?` · by @${esc(g.own)}`:''}</p>${g.desc?`<p>${esc(g.desc)}</p>`:''}${g.mem&&g.j?`<p class="sub" style="font-size:12px">Members: ${g.mem.map(m=>'@'+esc(m)).join(', ')}</p>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" data-a="grpm" data-i="${i}">${g.j?'Leave':(g.priv==='private'?(g.rq?'Requested':'Request to join'):'Join')}</button>${mine?`<button data-a="gset" data-i="${i}">⚙ Settings</button>`:''}<button data-a="cl">Close</button></div>`);
+}
+function groupSet(i){
+ const g=G[i];if(!g)return;
+ modal(`<h3>⚙ Group settings</h3><label class="gl">Name<input id="gn" maxlength="40" value="${esc(g.n)}"></label><label class="gl">Description<textarea id="gd" maxlength="160">${esc(g.desc||'')}</textarea></label><label class="gl">Icon (an emoji)<input id="gi" maxlength="4" value="${esc(g.ic||'👥')}"></label><label class="gl">Privacy<select id="gp"><option value="public" ${g.priv!=='private'?'selected':''}>Public: anyone can join</option><option value="private" ${g.priv==='private'?'selected':''}>Private: people request to join</option></select></label>${(g.rqAll||[]).length?'<b style="font-size:13px">Join requests</b>'+g.rqAll.map(r=>`<div class="ur"><span>@${esc(r)}</span><span><button class="p" data-a="gap" data-i="${i}|${esc(r)}" style="padding:3px 8px">Approve</button> <button data-a="gdn" data-i="${i}|${esc(r)}" style="padding:3px 8px">Deny</button></span></div>`).join(''):''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="p" data-a="gsv" data-i="${i}">Save</button><button data-a="gdl" data-i="${i}">${GCONF===g.id?'Confirm delete':'Delete group'}</button><button data-a="cl">Close</button></div>`);
+}
+function groupSave(i){const g=G[i];if(!g)return;const n=$('#gn').value.trim(),d=$('#gd').value.trim(),ic=[...($('#gi').value.trim()||'👥')].slice(0,2).join(''),pv=$('#gp').value;if(n.length<3){toast('Name needs 3+ characters');return}if(BAD.some(b=>(n+' '+d).toLowerCase().includes(b))){toast('Blocked by the auto-filter');return}if(DEMO)Object.assign(g,{n,desc:d,ic,priv:pv});else gStore(g.id,x=>Object.assign(x,{n,desc:d,ic,priv:pv}));close();people();toast('Group updated')}
+function gReq(s,ok){const[iS,who]=s.split('|'),g=G[+iS];if(!g||DEMO)return;gStore(g.id,x=>{x.rq=(x.rq||[]).filter(m=>m!==who);if(ok&&!x.mem.includes(who))x.mem.push(who)});pushNote(who,'\ud83d\udc65',ok?'You\u2019re in! '+g.n+' approved your request.':g.n+' declined your request.');groupSet(+iS)}
+function groupDel(i){const g=G[i];if(!g)return;if(GCONF!==g.id){GCONF=g.id;groupSet(i);return}GCONF='';if(DEMO)G.splice(i,1);else{lsw('tsb_groups',ls('tsb_groups',[]).filter(x=>x.id!==g.id));realLoad(ME.name)}close();people();toast('Group deleted')}
+$('#mg').onclick=()=>{if(ME.pend){toast(PEND);return}groupNew()};
+const SIG='tsb_sig';
+function sig(to,type,data){lsw(SIG,{id:Math.random().toString(36).slice(2),to:String(to).toLowerCase(),from:ME.name,type,data:data||{},ts:Date.now()})}
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function callUI(){
+ const c=CALL,el=$('#call');
+ if(!c){el.hidden=true;el.innerHTML='';return}
+ el.hidden=false;
+ el.innerHTML=`<div class="cav">${esc(c.ini)}</div><div style="font-size:26px;font-weight:700">${esc(c.name)}</div><div id="cst" style="color:#cbd5e1">${esc(c.status)}</div><div class="lvl"><i id="clv"></i></div>${c.note?`<div style="font-size:12px;color:#94a3b8;max-width:300px">${esc(c.note)}</div>`:''}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${c.incoming&&!c.accepted?'<button class="acc" data-a="cacc">Accept</button><button class="end" data-a="cdc">Decline</button>':`<button data-a="cmu">${c.muted?'🔇 Unmute':'🎤 Mute'}</button>${c.demo?`<button data-a="chm">${c.hear?'Stop hearing me':'🎧 Hear myself'}</button>`:''}<button class="end" data-a="cen">End call</button>`}</div><audio id="cau" autoplay></audio>`;
+ if(c.rem){const a=$('#cau');if(a)a.srcObject=c.rem}
+}
+function meter(stream){try{const ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=256;src.connect(an);CALL.ac=ac;CALL.src=src;const buf=new Uint8Array(an.frequencyBinCount);const loop=()=>{if(!CALL||CALL.ac!==ac)return;an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const e=$('#clv');if(e)e.style.width=Math.min(100,m*1.6)+'%';CALL.raf=requestAnimationFrame(loop)};loop()}catch(_){}}
+function beep(f,d){try{const ac=(CALL&&CALL.ac)||new (window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1000)}catch(_){}}
+async function micReason(e){
+ try{if(document.permissionsPolicy&&!document.permissionsPolicy.allowsFeature('microphone'))return'This page is embedded somewhere that blocks the microphone (not something you did wrong). Open it in its own tab or host it on your own site.'}catch(_){}
+ if(!navigator.mediaDevices)return'This page isn\u2019t allowed to use the microphone here. It needs a secure, top-level page.';
+ if(e&&e.name==='NotFoundError')return'No microphone was found on this device.';
+ if(e&&e.name==='NotReadableError')return'Your microphone is being used by another app.';
+ try{const s=await navigator.permissions.query({name:'microphone'});if(s.state==='denied')return'Your browser blocked the mic for this site. Click the lock icon next to the address bar, allow Microphone, then try again.'}catch(_){}
+ return'The microphone was blocked ('+((e&&e.name)||'unknown')+'). Check your browser\u2019s site permissions, or open the page in its own tab.';
+}
+async function getMic(){try{CALL.stream=await navigator.mediaDevices.getUserMedia({audio:true});meter(CALL.stream);return true}catch(e){const r=await micReason(e);if(CALL){CALL.why=r;CALL.note=CALL.demo?r+' This is a simulated call.':r;callUI()}return false}}
+function live(){const c=CALL;if(!c||c.live)return;c.live=1;c.status='Connected';c.t0=Date.now();clearTimeout(c.ring);c.timer=setInterval(()=>{const e=$('#cst');if(CALL===c&&e)e.textContent='Connected · '+fmt(Date.now()-c.t0)},500);callUI()}
+function endCall(msg,send){const c=CALL;if(!c)return;if(send&&!c.demo&&c.peer)sig(c.peer,send,{});clearTimeout(c.ring);clearInterval(c.timer);cancelAnimationFrame(c.raf);try{c.pc&&c.pc.close()}catch(_){}try{c.stream&&c.stream.getTracks().forEach(t=>t.stop())}catch(_){}try{c.ac&&c.ac.close()}catch(_){}CALL=null;callUI();if(msg)toast(msg)}
+function mkPC(){
+ const pc=new RTCPeerConnection({iceServers:[]});CALL.pc=pc;
+ if(CALL.stream)CALL.stream.getTracks().forEach(t=>pc.addTrack(t,CALL.stream));
+ pc.ontrack=e=>{CALL.rem=e.streams[0];const a=$('#cau');if(a){a.srcObject=CALL.rem;a.play&&a.play().catch(()=>{})}};
+ pc.onicecandidate=e=>{if(e.candidate&&CALL)sig(CALL.peer,'ice',e.candidate.toJSON())};
+ pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;if(pc.connectionState==='connected')live();else if(['failed','closed'].includes(pc.connectionState))endCall('The call dropped')};
+ return pc;
+}
+async function startCall(n){
+ const u=uid(n);if(!u)return;
+ if(ME.pend){toast(PEND);return}if(CALL){toast('You’re already in a call');return}
+ CALL={peer:u.u,name:u.n,ini:ini(u),status:'Calling…',demo:DEMO,muted:0,q:[]};callUI();
+ const ok=await getMic();if(!CALL)return;
+ if(DEMO){
+  const c=CALL;c.note=c.note||('Demo call: '+c.name+' is a fake person, so nobody talks back. The green bar shows your mic works.');callUI();beep(440,400);
+  c.ring=setTimeout(()=>{if(CALL===c){beep(660,200);live()}},2200);return;
+ }
+ if(!ok){CALL.status='Can\u2019t start the call';callUI();return}
+ try{const pc=mkPC(),o=await pc.createOffer();await pc.setLocalDescription(o);sig(CALL.peer,'offer',{type:o.type,sdp:o.sdp});
+  CALL.ring=setTimeout(()=>{if(CALL&&!CALL.live)endCall('No answer from @'+u.u+'. They need to be signed in on this device.','end')},30000)}catch(e){endCall('Could not start the call')}
+}
+async function acceptCall(){
+ const c=CALL;if(!c||!c.incoming)return;c.accepted=1;c.status='Connecting…';callUI();
+ await getMic();if(CALL!==c)return;
+ try{const pc=mkPC();await pc.setRemoteDescription(c.offer);for(const x of c.q)await pc.addIceCandidate(x).catch(()=>{});c.q=[];const a=await pc.createAnswer();await pc.setLocalDescription(a);sig(c.peer,'answer',{type:a.type,sdp:a.sdp})}catch(e){endCall('Could not connect the call','end')}
+}
+function onSig(m){
+ if(m.to!==ME.name.toLowerCase())return;
+ const t=m.type,d=m.data;
+ if(t==='offer'){if(CALL){sig(m.from,'busy',{});return}const u=U.find(x=>x.u.toLowerCase()===m.from.toLowerCase());CALL={peer:m.from,name:u?u.n:m.from,ini:u?ini(u):m.from[0].toUpperCase(),status:'Incoming voice call…',incoming:1,offer:d,q:[],muted:0};callUI();return}
+ if(!CALL||CALL.peer.toLowerCase()!==m.from.toLowerCase())return;
+ if(t==='answer'){if(CALL.pc)CALL.pc.setRemoteDescription(d).then(()=>{const c=CALL;if(!c)return;c.q.forEach(x=>c.pc.addIceCandidate(x).catch(()=>{}));c.q=[]}).catch(()=>{})}
+ else if(t==='ice'){if(CALL.pc&&CALL.pc.remoteDescription)CALL.pc.addIceCandidate(d).catch(()=>{});else CALL.q.push(d)}
+ else if(t==='end')endCall('@'+m.from+' ended the call');
+ else if(t==='decline')endCall('@'+m.from+' declined the call');
+ else if(t==='busy')endCall('@'+m.from+' is on another call');
+}
+window.addEventListener('storage',e=>{if(e.key!==SIG||!e.newValue||DEMO||!ME.name)return;try{const m=JSON.parse(e.newValue);if(Date.now()-m.ts>40000)return;onSig(m)}catch(_){}});
+$('#so').addEventListener('click',()=>{if(CALL)endCall('','end')},true);
+async function setCode(){const v=$('#nc').value;if(v.length<8){toast('Use at least 8 characters');return}try{localStorage.setItem('tsb_ah',await sha(v));toast('Admin code updated (this browser only)')}catch(_){toast('Could not save the new code here')}$('#nc').value=''}
+$('#so').onclick=()=>{$('#pf').hidden=true;showV('home');$('#bell').hidden=true;NOTIFS=[];nb();ME={name:'',admin:0};$('#w').hidden=true;$('#post').hidden=true;$('#lg').hidden=false;close();lmode('student')};
+tabsR();people();hot();msgs();admin();
+</script></body></html>
